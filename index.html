@@ -16,7 +16,6 @@
       --teal-accent: #1f7a9c;
       --cyan-soft: #e6f4f8;
       --cyan-tint: #f3fafc;
-      --orange-alteus: #e86c1f;
       --text-main: #182631;
       --text-muted: #526675;
       --border-light: #d5e6ed;
@@ -40,6 +39,64 @@
       color: var(--text-main);
       background-color: #f8fbfc;
       line-height: 1.6;
+    }
+
+    /* Inline Brand Logo & Division Wrappers */
+    .inline-brand-logo {
+      display: inline-block;
+      height: 1.35em;
+      width: auto;
+      vertical-align: middle;
+      object-fit: contain;
+    }
+
+    .inline-brand-logo.lg {
+      height: 44px;
+    }
+
+    .inline-brand-logo.fb {
+      height: 30px;
+    }
+
+    .inline-brand-logo.cost {
+      height: 22px;
+      background: var(--white);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .division-logo-wrapper {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 0.28rem 0.65rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      box-shadow: 0 2px 8px rgba(17, 68, 92, 0.06);
+    }
+
+    .division-logo-wrapper.sm {
+      padding: 0.18rem 0.45rem;
+      border-radius: 7px;
+    }
+
+    .division-logo-wrapper img {
+      height: 26px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .division-logo-wrapper.sm img {
+      height: 16px;
+    }
+
+    .fallback-text {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--teal-primary);
     }
 
     /* Navigation Bar */
@@ -68,22 +125,6 @@
       align-items: center;
       gap: 0.85rem;
       text-decoration: none;
-    }
-
-    .brand-lockup img {
-      height: 44px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .division-badge {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--teal-primary);
-      background: var(--cyan-soft);
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-light);
     }
 
     .nav-links {
@@ -150,7 +191,11 @@
     .hero-banner-img {
       width: 100%;
       height: auto;
+      max-height: 620px;
+      object-fit: cover;
+      object-position: center;
       display: block;
+      filter: contrast(1.08) saturate(1.06);
     }
 
     .hero-fallback {
@@ -158,12 +203,6 @@
       padding: 3.5rem 1.5rem;
       text-align: center;
       background: radial-gradient(circle at top right, #d4edf5, #f2f9fb);
-    }
-
-    .hero-fallback h1 {
-      font-size: 2.5rem;
-      color: var(--teal-dark);
-      margin-bottom: 0.5rem;
     }
 
     /* Main Container & Sections */
@@ -193,65 +232,20 @@
       font-weight: 800;
       color: var(--teal-dark);
       letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     .section-subtitle {
       font-size: 0.92rem;
       color: var(--text-muted);
       margin-top: 0.2rem;
-    }
-
-    /* Quick Hub */
-    .quick-hub {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 3.5rem;
-    }
-
-    .hub-card {
-      background: var(--white);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      padding: 1.35rem 1.5rem;
       display: flex;
       align-items: center;
-      gap: 1rem;
-      box-shadow: var(--shadow-sm);
-      text-decoration: none;
-      color: inherit;
-      text-align: left;
-      font-family: inherit;
-      cursor: pointer;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .hub-card:hover {
-      border-color: var(--teal-accent);
-      transform: translateY(-2px);
-    }
-
-    .hub-icon-box {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      background: var(--cyan-soft);
-      color: var(--teal-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .hub-card h3 {
-      font-size: 1.05rem;
-      color: var(--teal-dark);
-      margin-bottom: 0.2rem;
-    }
-
-    .hub-card p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      gap: 0.35rem;
+      flex-wrap: wrap;
     }
 
     /* Information Centre Flipbook */
@@ -337,6 +331,10 @@
       color: var(--teal-dark);
       line-height: 1.25;
       margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
     }
 
     .fb-lead {
@@ -401,9 +399,13 @@
       padding: 0.85rem;
       text-align: center;
       border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
-    .cost-box.brexpil {
+    .cost-box.brand {
       background: var(--teal-dark);
       color: var(--white);
     }
@@ -416,7 +418,7 @@
     .cost-price {
       font-size: 1.2rem;
       font-weight: 800;
-      margin: 0.2rem 0;
+      margin: 0.25rem 0;
     }
 
     .fb-footer {
@@ -425,6 +427,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
       font-size: 0.68rem;
       color: var(--text-muted);
     }
@@ -453,27 +456,6 @@
       color: var(--white);
     }
 
-    .btn-primary {
-      background: var(--teal-dark);
-      border: 1px solid var(--teal-dark);
-      color: var(--white);
-      padding: 0.55rem 1.15rem;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .btn-primary:hover {
-      background: var(--teal-accent);
-      border-color: var(--teal-accent);
-    }
-
     .page-counter {
       font-size: 0.85rem;
       font-weight: 600;
@@ -482,7 +464,7 @@
       text-align: center;
     }
 
-    /* Brexpil News Corner (Empty State + External Link) */
+    /* News Corner (Empty State Only) */
     .news-empty-card {
       background: var(--white);
       border: 1.5px dashed #b9d6e2;
@@ -501,10 +483,10 @@
     .news-empty-card p {
       font-size: 0.88rem;
       max-width: 500px;
-      margin: 0 auto 1.25rem auto;
+      margin: 0 auto;
     }
 
-    /* RTM Video Gallery Modal */
+    /* RTM Video Gallery Modal (Gallery Only) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -541,7 +523,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      flex-wrap: wrap;
     }
 
     .modal-header-title {
@@ -553,27 +534,6 @@
     .modal-header-title h3 {
       font-size: 1.15rem;
       font-weight: 700;
-    }
-
-    .modal-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .btn-upload-video {
-      background: var(--orange-alteus);
-      color: var(--white);
-      text-decoration: none;
-      padding: 0.45rem 0.9rem;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      transition: opacity 0.2s;
-    }
-
-    .btn-upload-video:hover {
-      opacity: 0.92;
     }
 
     .modal-close-btn {
@@ -621,8 +581,7 @@
       background: #0d232e;
     }
 
-    .video-embed-box iframe,
-    .video-embed-box video {
+    .video-embed-box iframe {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -669,13 +628,34 @@
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 1.5rem;
       flex-wrap: wrap;
     }
 
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo-wrap {
+      background: var(--white);
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .footer-logo-wrap img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
     .rx-notice {
-      max-width: 680px;
+      max-width: 640px;
       font-size: 0.76rem;
       color: #a9ccd9;
       line-height: 1.5;
@@ -687,14 +667,14 @@
   <!-- Top Navigation -->
   <header class="navbar">
     <div class="nav-inner">
-      <a href="#" class="brand-lockup">
-        <img src="https://i.ibb.co/sd4NXv8q/20261214brexpil-VA1-0.png" alt="Brexpil Logo" />
-        <span class="division-badge">Alteus • Cilapam Division</span>
+      <a href="#" class="brand-lockup" aria-label="Brand Home">
+        <span class="js-brand-logo" data-size="lg"></span>
+        <span class="js-division-logo"></span>
       </a>
 
       <nav class="nav-links">
         <a href="#information-centre">Information Centre</a>
-        <a href="#news-corner">Brexpil News Corner</a>
+        <a href="#news-corner"><span class="js-brand-logo"></span> News Corner</a>
 
         <!-- Television Icon: Opens In-Page RTM Video Gallery -->
         <button type="button" id="openRtmGalleryNav" class="rtm-tv-btn" title="Open RTM Video Gallery">
@@ -712,16 +692,15 @@
   <!-- Master Top Visual -->
   <section class="hero-section">
     <div class="hero-container">
-      <!-- Upload your master banner image to your GitHub repo as assets/hero-banner.png -->
       <img
-        src="assets/hero-banner.png"
-        alt="Introducing Brexpil - The New Dimension in Antipsychotic Therapy"
+        src="https://i.postimg.cc/FHyH6z2B/Screenshot-2026-12-18-163524.png"
+        alt="Introducing Brand - The New Dimension in Antipsychotic Therapy"
         class="hero-banner-img"
         onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='block';"
       />
       <div id="heroFallback" class="hero-fallback">
         <span class="fb-kicker">Introducing</span>
-        <h1>Brexpil™</h1>
+        <div style="margin: 0.5rem 0;"><span class="js-brand-logo" data-size="lg"></span></div>
         <p style="font-size:1.15rem; color:#175773; font-weight:600;">The New Dimension in Antipsychotic Therapy</p>
         <p style="font-size:0.9rem; color:#526675; margin-top:0.5rem;">Brexpiprazole 0.25 / 0.5 / 1 / 2 / 3 / 4 mg Tablets • Serotonin Dopamine Activity Modulator (SDAM)</p>
       </div>
@@ -730,44 +709,12 @@
 
   <main class="container">
 
-    <!-- Quick Hub: RTM TV Gallery Trigger & Separate Doctor News Entry Link -->
-    <section class="quick-hub" aria-label="Quick Portal Links">
-      <button type="button" id="openRtmGalleryCard" class="hub-card">
-        <div class="hub-icon-box">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
-            <polyline points="17 2 12 7 7 2"></polyline>
-            <polygon points="10 11 15 14.5 10 18 10 11" fill="currentColor"></polygon>
-          </svg>
-        </div>
-        <div>
-          <h3>RTM Video Gallery</h3>
-          <p>Watch RTM clinical videos uploaded via the linked Google Form submission portal.</p>
-        </div>
-      </button>
-
-      <a id="doctorNewsSiteCard" href="#doctor-news-site-url" target="_blank" rel="noopener noreferrer" class="hub-card">
-        <div class="hub-icon-box">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="16" y1="13" x2="8" y2="13"></line>
-            <line x1="16" y1="17" x2="8" y2="17"></line>
-          </svg>
-        </div>
-        <div>
-          <h3>Doctor News Submission Portal</h3>
-          <p>Open the dedicated partner site for doctors to submit and manage news entries.</p>
-        </div>
-      </a>
-    </section>
-
-    <!-- Information Centre (Flipbook of Brexpil LBL 1–4) -->
+    <!-- Information Centre (Flipbook) -->
     <section id="information-centre" class="section-block">
       <div class="section-header">
         <div>
           <h2 class="section-title">Information Centre</h2>
-          <p class="section-subtitle">Interactive clinical monograph &amp; scientific literature flipbook for Brexpil™ (Brexpiprazole)</p>
+          <p class="section-subtitle">Interactive clinical monograph &amp; scientific literature flipbook for <span class="js-brand-logo"></span> (Brexpiprazole)</p>
         </div>
       </div>
 
@@ -788,7 +735,7 @@
             <div class="fb-page fb-page-cover" data-density="hard">
               <div>
                 <span class="fb-kicker">Scientific Literature</span>
-                <h3 class="fb-title">Introducing Brexpil™</h3>
+                <h3 class="fb-title">Introducing <span class="js-brand-logo" data-size="fb"></span></h3>
                 <p class="fb-lead">Brexpiprazole 0.25 / 0.5 / 1 / 2 / 3 / 4 mg Tablets</p>
                 <div class="fb-highlight-box">
                   <h4>The New Dimension in Antipsychotic Therapy</h4>
@@ -801,7 +748,7 @@
                 </ul>
               </div>
               <div class="fb-footer">
-                <span>Alteus • Cilapam Division</span>
+                <span class="js-division-logo" data-size="sm"></span>
                 <span>Page 1 of 6</span>
               </div>
             </div>
@@ -885,8 +832,8 @@
                 <h3 class="fb-title">Innovation Made Affordable</h3>
                 <p class="fb-lead">Significant cost advantage for long-term maintenance therapy</p>
                 <div class="cost-grid">
-                  <div class="cost-box brexpil">
-                    <div style="font-size:0.75rem; opacity:0.9;">Brexpil™ (2 mg)</div>
+                  <div class="cost-box brand">
+                    <div><span class="js-brand-logo" data-size="cost"></span> <span style="font-size:0.72rem;">(2 mg)</span></div>
                     <div class="cost-price">₹11.45 / Tab</div>
                     <div style="font-size:0.75rem; font-weight:700; color:#8ce3ff;">Up to 50% Savings</div>
                   </div>
@@ -924,7 +871,7 @@
                 </div>
               </div>
               <div class="fb-footer">
-                <span>Alteus • Cilapam Division</span>
+                <span class="js-division-logo" data-size="sm"></span>
                 <span>Page 6 of 6</span>
               </div>
             </div>
@@ -940,30 +887,24 @@
       </div>
     </section>
 
-    <!-- Brexpil News Corner (Empty on Microsite + Separate Link for Doctor News Entries) -->
+    <!-- News Corner (Empty on Microsite) -->
     <section id="news-corner" class="section-block">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Brexpil News Corner</h2>
+          <h2 class="section-title"><span class="js-brand-logo" data-size="fb"></span> News Corner</h2>
           <p class="section-subtitle">Clinical updates, scientific symposia, and brand announcements</p>
         </div>
-        <a id="newsPortalBtn" href="#doctor-news-site-url" target="_blank" rel="noopener noreferrer" class="btn-primary">
-          Open Doctor News Portal ↗
-        </a>
       </div>
 
       <div id="newsContainer" class="news-empty-card">
-        <h3>No News Entries Posted Here Yet</h3>
-        <p>The Brexpil News Corner on this microsite is currently empty. Doctors can submit and view news entries through the dedicated external portal.</p>
-        <a id="newsCardBtn" href="#doctor-news-site-url" target="_blank" rel="noopener noreferrer" class="btn-outline">
-          Go to Doctor News Portal ↗
-        </a>
+        <h3>No News Entries Posted Yet</h3>
+        <p>The <span class="js-brand-logo"></span> News Corner is currently empty. Upcoming clinical highlights and announcements will appear here when published.</p>
       </div>
     </section>
 
   </main>
 
-  <!-- RTM Video Gallery Modal -->
+  <!-- RTM Video Gallery Modal (Gallery Only) -->
   <div id="rtmGalleryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rtmModalHeading">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -975,17 +916,15 @@
           </svg>
           <h3 id="rtmModalHeading">RTM Video Gallery</h3>
         </div>
-        <div class="modal-actions">
-          <a id="rtmUploadFormLink" href="#rtm-google-form-url" target="_blank" rel="noopener noreferrer" class="btn-upload-video">
-            + Upload RTM Video (Google Form)
-          </a>
-          <button type="button" id="closeRtmGalleryBtn" class="modal-close-btn" aria-label="Close RTM Gallery">&times;</button>
-        </div>
+        <button type="button" id="closeRtmGalleryBtn" class="modal-close-btn" aria-label="Close RTM Gallery">&times;</button>
       </div>
 
       <div class="modal-body">
         <div id="rtmVideoGrid" class="video-gallery-grid">
-          <div class="gallery-empty">Loading RTM videos...</div>
+          <div class="gallery-empty">
+            <h4 style="color:#11445c; margin-bottom:0.35rem;">RTM Video Gallery</h4>
+            <p style="font-size:0.88rem;">Videos will appear here once connected to your Google Sheet / Apps Script feed.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -993,9 +932,14 @@
 
   <footer>
     <div class="footer-inner">
-      <div>
-        <strong style="font-size:1rem; color:#ffffff;">Brexpil™</strong> — Alteus (Cilapam Division)<br />
-        <span>Brexpiprazole 0.25 / 0.5 / 1 / 2 / 3 / 4 mg Tablets</span>
+      <div class="footer-brand">
+        <span class="js-division-logo"></span>
+        <span class="footer-logo-wrap">
+          <img src="https://i.ibb.co/sd4NXv8q/20261214brexpil-VA1-0.png" alt="Brand Logo" />
+        </span>
+        <div>
+          <span>Brexpiprazole 0.25 / 0.5 / 1 / 2 / 3 / 4 mg Tablets</span>
+        </div>
       </div>
       <div class="rx-notice">
         <strong>For Registered Medical Practitioners (Psychiatrists &amp; Neurologists) Only:</strong> Brexpiprazole is a Schedule H prescription drug. Product information presented in this portal is intended for educational and scientific reference by healthcare professionals.
@@ -1004,41 +948,34 @@
   </footer>
 
   <script>
-    /**
-     * ============================================================
-     * CONFIGURATION — Update these 3 URLs when ready
-     * ============================================================
-     */
-    const CONFIG = {
-      // 1. Google Form URL where RTM videos are uploaded/submitted
-      RTM_GOOGLE_FORM_URL: "https://forms.gle/YOUR_RTM_FORM_ID",
-
-      // 2. Google Apps Script Web App URL returning JSON of RTM videos from the Google Form
-      RTM_VIDEOS_API_URL: "",
-
-      // 3. Separate hosted site URL for Doctor News entries (not displayed on this microsite)
-      DOCTOR_NEWS_SITE_URL: "https://YOUR_USERNAME.github.io/brexpil-doctor-news/"
+    const ASSETS = {
+      BRAND_LOGO_URL: "https://i.ibb.co/sd4NXv8q/20261214brexpil-VA1-0.png",
+      DIVISION_LOGO_URL: "assets/Cilapam.png"
     };
 
-    // Wire up external portal URLs
-    document.getElementById("rtmUploadFormLink").href = CONFIG.RTM_GOOGLE_FORM_URL;
-    document.getElementById("doctorNewsSiteCard").href = CONFIG.DOCTOR_NEWS_SITE_URL;
-    document.getElementById("newsPortalBtn").href = CONFIG.DOCTOR_NEWS_SITE_URL;
-    document.getElementById("newsCardBtn").href = CONFIG.DOCTOR_NEWS_SITE_URL;
+    function hydrateBrandAssets() {
+      document.querySelectorAll(".js-brand-logo").forEach((el) => {
+        const size = el.dataset.size || "";
+        const cls = size ? `inline-brand-logo ${size}` : "inline-brand-logo";
+        el.innerHTML = `<img src="${ASSETS.BRAND_LOGO_URL}" alt="Brand Logo" class="${cls}" onerror="this.outerHTML='<span class=fallback-text>TM</span>'" />`;
+      });
+
+      document.querySelectorAll(".js-division-logo").forEach((el) => {
+        const size = el.dataset.size || "";
+        const wrapCls = size === "sm" ? "division-logo-wrapper sm" : "division-logo-wrapper";
+        el.innerHTML = `<span class="${wrapCls}"><img src="${ASSETS.DIVISION_LOGO_URL}" alt="Division Logo" onerror="this.outerHTML='<span class=fallback-text>Division</span>'" /></span>`;
+      });
+    }
 
     /**
      * ============================================================
-     * RTM VIDEO GALLERY MODAL & LOADER
+     * RTM VIDEO GALLERY MODAL (Ready for separate Sheet connector)
      * ============================================================
      */
     const rtmModal = document.getElementById("rtmGalleryModal");
-    let rtmVideosLoaded = false;
 
     function openRtmGallery() {
       rtmModal.classList.add("open");
-      if (!rtmVideosLoaded) {
-        loadRtmVideos();
-      }
     }
 
     function closeRtmGallery() {
@@ -1046,7 +983,6 @@
     }
 
     document.getElementById("openRtmGalleryNav").addEventListener("click", openRtmGallery);
-    document.getElementById("openRtmGalleryCard").addEventListener("click", openRtmGallery);
     document.getElementById("closeRtmGalleryBtn").addEventListener("click", closeRtmGallery);
 
     rtmModal.addEventListener("click", (e) => {
@@ -1059,61 +995,6 @@
       }
     });
 
-    async function loadRtmVideos() {
-      const grid = document.getElementById("rtmVideoGrid");
-
-      if (!CONFIG.RTM_VIDEOS_API_URL) {
-        grid.innerHTML = `
-          <div class="gallery-empty">
-            <h4 style="color:#11445c; margin-bottom:0.4rem;">No RTM Videos Connected Yet</h4>
-            <p style="font-size:0.88rem; max-width:480px; margin:0 auto 1rem auto;">
-              Videos uploaded through the linked Google Form will automatically populate this gallery once the Apps Script feed URL is added.
-            </p>
-            <a href="${CONFIG.RTM_GOOGLE_FORM_URL}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-              + Submit Video via Google Form
-            </a>
-          </div>
-        `;
-        return;
-      }
-
-      try {
-        const res = await fetch(CONFIG.RTM_VIDEOS_API_URL);
-        const videos = await res.json();
-        rtmVideosLoaded = true;
-
-        if (!Array.isArray(videos) || videos.length === 0) {
-          grid.innerHTML = `
-            <div class="gallery-empty">
-              <p>No RTM videos uploaded yet. Use the <strong>+ Upload RTM Video</strong> button above to add the first video.</p>
-            </div>
-          `;
-          return;
-        }
-
-        grid.innerHTML = videos.map((v) => {
-          const title = escapeHtml(v.title || "RTM Clinical Video");
-          const doctor = escapeHtml(v.doctor || "");
-          const embedUrl = formatVideoEmbedUrl(v.videoUrl || "");
-
-          return `
-            <article class="video-card">
-              <div class="video-embed-box">
-                <iframe src="${escapeHtml(embedUrl)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
-              </div>
-              <div class="video-info">
-                <div class="video-title">${title}</div>
-                ${doctor ? `<div class="video-meta">Shared by ${doctor}</div>` : ""}
-              </div>
-            </article>
-          `;
-        }).join("");
-      } catch (err) {
-        grid.innerHTML = `<div class="gallery-empty">Unable to load RTM videos right now. Please try again later.</div>`;
-      }
-    }
-
-    // Converts Google Drive file links or YouTube links into clean embeddable preview URLs
     function formatVideoEmbedUrl(url) {
       const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
       if (driveMatch && url.includes("drive.google.com")) {
@@ -1126,6 +1007,37 @@
       return url;
     }
 
+    function renderRtmVideos(videos) {
+      const grid = document.getElementById("rtmVideoGrid");
+      if (!Array.isArray(videos) || videos.length === 0) {
+        grid.innerHTML = `
+          <div class="gallery-empty">
+            <h4 style="color:#11445c; margin-bottom:0.35rem;">No RTM Videos Yet</h4>
+            <p style="font-size:0.88rem;">Videos will appear here once connected to your Google Sheet / Apps Script feed.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = videos.map((v) => {
+        const title = escapeHtml(v.title || "RTM Clinical Video");
+        const doctor = escapeHtml(v.doctor || "");
+        const embedUrl = formatVideoEmbedUrl(v.videoUrl || "");
+
+        return `
+          <article class="video-card">
+            <div class="video-embed-box">
+              <iframe src="${escapeHtml(embedUrl)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+              <div class="video-title">${title}</div>
+              ${doctor ? `<div class="video-meta">Shared by ${doctor}</div>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
     /**
      * ============================================================
      * FLIPBOOK INITIALIZATION (StPageFlip)
@@ -1134,6 +1046,8 @@
     let pageFlip;
 
     document.addEventListener("DOMContentLoaded", () => {
+      hydrateBrandAssets();
+
       const bookEl = document.getElementById("brexpilFlipbook");
       const isMobile = window.innerWidth < 768;
 
