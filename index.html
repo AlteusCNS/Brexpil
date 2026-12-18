@@ -191,11 +191,11 @@
     .hero-banner-img {
       width: 100%;
       height: auto;
-      max-height: 620px;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
       display: block;
-      filter: contrast(1.08) saturate(1.06);
+      image-rendering: -webkit-optimize-contrast;
+      filter: contrast(1.04) saturate(1.04);
     }
 
     .hero-fallback {
@@ -693,7 +693,8 @@
   <section class="hero-section">
     <div class="hero-container">
       <img
-        src="https://i.postimg.cc/FHyH6z2B/Screenshot-2026-12-18-163524.png"
+        id="heroBannerImg"
+        src=""
         alt="Introducing Brand - The New Dimension in Antipsychotic Therapy"
         class="hero-banner-img"
         onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='block';"
@@ -935,7 +936,7 @@
       <div class="footer-brand">
         <span class="js-division-logo"></span>
         <span class="footer-logo-wrap">
-          <img src="https://i.ibb.co/sd4NXv8q/20261214brexpil-VA1-0.png" alt="Brand Logo" />
+          <img id="footerBrandLogo" src="" alt="Brand Logo" />
         </span>
         <div>
           <span>Brexpiprazole 0.25 / 0.5 / 1 / 2 / 3 / 4 mg Tablets</span>
@@ -950,10 +951,17 @@
   <script>
     const ASSETS = {
       BRAND_LOGO_URL: "https://i.ibb.co/sd4NXv8q/20261214brexpil-VA1-0.png",
-      DIVISION_LOGO_URL: "assets/Cilapam.png"
+      DIVISION_LOGO_URL: "https://i.postimg.cc/kXqd1svx/alteus-logo.png",
+      HERO_BANNER_URL: "https://i.postimg.cc/QMkQbX8y/Screenshot-2026-12-18-175842.png"
     };
 
     function hydrateBrandAssets() {
+      const heroImg = document.getElementById("heroBannerImg");
+      if (heroImg) heroImg.src = ASSETS.HERO_BANNER_URL;
+
+      const footerLogo = document.getElementById("footerBrandLogo");
+      if (footerLogo) footerLogo.src = ASSETS.BRAND_LOGO_URL;
+
       document.querySelectorAll(".js-brand-logo").forEach((el) => {
         const size = el.dataset.size || "";
         const cls = size ? `inline-brand-logo ${size}` : "inline-brand-logo";
