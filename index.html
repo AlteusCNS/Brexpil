@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- StPageFlip for realistic page-turning flipbook -->
+  <!-- StPageFlip for interactive flipbook -->
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
   <style>
     :root {
@@ -22,7 +22,7 @@
       --border-light: #d5e6ed;
       --white: #ffffff;
       --shadow-sm: 0 4px 14px rgba(17, 68, 92, 0.06);
-      --shadow-md: 0 12px 32px rgba(17, 68, 92, 0.12);
+      --shadow-md: 0 12px 32px rgba(17, 68, 92, 0.14);
     }
 
     * {
@@ -105,27 +105,31 @@
       color: var(--teal-accent);
     }
 
-    /* rTMS Television Button */
-    .rtms-tv-btn {
+    /* RTM Television Button */
+    .rtm-tv-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       background: linear-gradient(135deg, var(--teal-dark), var(--teal-accent));
-      color: var(--white) !important;
-      padding: 0.5rem 0.95rem;
+      color: var(--white);
+      border: none;
+      padding: 0.55rem 1rem;
       border-radius: 10px;
+      font-family: inherit;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
       box-shadow: var(--shadow-sm);
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .rtms-tv-btn:hover {
+    .rtm-tv-btn:hover {
       transform: translateY(-1px);
       box-shadow: var(--shadow-md);
     }
 
-    .rtms-tv-btn svg {
+    .rtm-tv-btn svg {
       width: 18px;
       height: 18px;
       flex-shrink: 0;
@@ -197,7 +201,7 @@
       margin-top: 0.2rem;
     }
 
-    /* Action Bar (rTMS + Doctor Submit) */
+    /* Quick Hub */
     .quick-hub {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -212,11 +216,13 @@
       padding: 1.35rem 1.5rem;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 1rem;
       box-shadow: var(--shadow-sm);
       text-decoration: none;
       color: inherit;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
       transition: border-color 0.2s, transform 0.2s;
     }
 
@@ -296,7 +302,6 @@
       padding: 0.5rem 0;
     }
 
-    /* Individual Flipbook Pages */
     .fb-page {
       background: linear-gradient(160deg, #ffffff 0%, #f1f9fc 100%);
       border: 1px solid #cfe3eb;
@@ -477,7 +482,7 @@
       text-align: center;
     }
 
-    /* Brexpil News Corner (Empty State Ready) */
+    /* Brexpil News Corner (Empty State + External Link) */
     .news-empty-card {
       background: var(--white);
       border: 1.5px dashed #b9d6e2;
@@ -495,77 +500,160 @@
 
     .news-empty-card p {
       font-size: 0.88rem;
-      max-width: 480px;
-      margin: 0 auto;
+      max-width: 500px;
+      margin: 0 auto 1.25rem auto;
     }
 
-    /* Doctors Directory Grid */
-    .doctors-grid {
+    /* RTM Video Gallery Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(12, 34, 46, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--white);
+      width: 100%;
+      max-width: 1020px;
+      max-height: 90vh;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 1.15rem 1.5rem;
+      background: var(--teal-dark);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .modal-header-title {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .modal-header-title h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-upload-video {
+      background: var(--orange-alteus);
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: opacity 0.2s;
+    }
+
+    .btn-upload-video:hover {
+      opacity: 0.92;
+    }
+
+    .modal-close-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: var(--white);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      background: #f6fafc;
+    }
+
+    .video-gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 1.25rem;
     }
 
-    .doctor-card {
+    .video-card {
       background: var(--white);
       border: 1px solid var(--border-light);
-      border-radius: 14px;
-      padding: 1.35rem;
+      border-radius: 12px;
+      overflow: hidden;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
     }
 
-    .doctor-top {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      margin-bottom: 0.35rem;
+    .video-embed-box {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #0d232e;
     }
 
-    .doctor-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--cyan-soft);
-      color: var(--teal-dark);
-      font-weight: 800;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid var(--border-light);
+    .video-embed-box iframe,
+    .video-embed-box video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
-    .doctor-name {
-      font-size: 1rem;
+    .video-info {
+      padding: 0.95rem 1rem;
+    }
+
+    .video-title {
+      font-size: 0.95rem;
       font-weight: 700;
       color: var(--teal-dark);
+      margin-bottom: 0.25rem;
     }
 
-    .doctor-spec {
+    .video-meta {
       font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--teal-accent);
-    }
-
-    .doctor-meta {
-      font-size: 0.83rem;
       color: var(--text-muted);
     }
 
-    .doctors-empty {
+    .gallery-empty {
       grid-column: 1 / -1;
       background: var(--white);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      padding: 2rem;
+      border: 1px dashed #b9d6e2;
+      border-radius: 12px;
+      padding: 2.5rem 1.5rem;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.9rem;
     }
 
     /* Footer */
@@ -607,17 +695,16 @@
       <nav class="nav-links">
         <a href="#information-centre">Information Centre</a>
         <a href="#news-corner">Brexpil News Corner</a>
-        <a href="#doctors-panel">Doctors Directory</a>
 
-        <!-- Television Icon linked to rTMS Google Form -->
-        <a id="rtmsNavLink" href="#rtms-form-url" target="_blank" rel="noopener noreferrer" class="rtms-tv-btn" title="Post rTMS Videos via Google Form">
+        <!-- Television Icon: Opens In-Page RTM Video Gallery -->
+        <button type="button" id="openRtmGalleryNav" class="rtm-tv-btn" title="Open RTM Video Gallery">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
             <polyline points="17 2 12 7 7 2"></polyline>
             <polygon points="10 11 15 14.5 10 18 10 11" fill="currentColor"></polygon>
           </svg>
-          <span>rTMS TV</span>
-        </a>
+          <span>RTM TV</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -625,7 +712,7 @@
   <!-- Master Top Visual -->
   <section class="hero-section">
     <div class="hero-container">
-      <!-- Upload your master banner image to your GitHub repo as assets/hero-banner.png (or replace src with your hosted image URL) -->
+      <!-- Upload your master banner image to your GitHub repo as assets/hero-banner.png -->
       <img
         src="assets/hero-banner.png"
         alt="Introducing Brexpil - The New Dimension in Antipsychotic Therapy"
@@ -643,9 +730,9 @@
 
   <main class="container">
 
-    <!-- Quick Action Strip: rTMS TV Form & Doctor Entry Portal -->
+    <!-- Quick Hub: RTM TV Gallery Trigger & Separate Doctor News Entry Link -->
     <section class="quick-hub" aria-label="Quick Portal Links">
-      <a id="rtmsCardLink" href="#rtms-form-url" target="_blank" rel="noopener noreferrer" class="hub-card">
+      <button type="button" id="openRtmGalleryCard" class="hub-card">
         <div class="hub-icon-box">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
@@ -654,23 +741,23 @@
           </svg>
         </div>
         <div>
-          <h3>rTMS Video Channel</h3>
-          <p>Click the TV portal to submit and share rTMS clinical videos via Google Form.</p>
+          <h3>RTM Video Gallery</h3>
+          <p>Watch RTM clinical videos uploaded via the linked Google Form submission portal.</p>
         </div>
-      </a>
+      </button>
 
-      <a id="doctorEntryCardLink" href="#doctor-entry-site-url" target="_blank" rel="noopener noreferrer" class="hub-card">
+      <a id="doctorNewsSiteCard" href="#doctor-news-site-url" target="_blank" rel="noopener noreferrer" class="hub-card">
         <div class="hub-icon-box">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <line x1="19" y1="8" x2="19" y2="14"></line>
-            <line x1="22" y1="11" x2="16" y2="11"></line>
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
           </svg>
         </div>
         <div>
-          <h3>Doctor Registration Portal</h3>
-          <p>Submit clinician details on our partner entry site to feature in the Brexpil directory.</p>
+          <h3>Doctor News Submission Portal</h3>
+          <p>Open the dedicated partner site for doctors to submit and manage news entries.</p>
         </div>
       </a>
     </section>
@@ -719,7 +806,7 @@
               </div>
             </div>
 
-            <!-- Page 2: USFDA Indications (LBL 3) -->
+            <!-- Page 2: USFDA Indications -->
             <div class="fb-page">
               <div>
                 <span class="fb-kicker">Clinical Indications</span>
@@ -744,7 +831,7 @@
               </div>
             </div>
 
-            <!-- Page 3: Dopamine System Stabilizer (LBL 1) -->
+            <!-- Page 3: Dopamine System Stabilizer (DSS) -->
             <div class="fb-page">
               <div>
                 <span class="fb-kicker">Mechanism of Action • Part I</span>
@@ -766,7 +853,7 @@
               </div>
             </div>
 
-            <!-- Page 4: Serotonin System Stabilizer (LBL 2) -->
+            <!-- Page 4: Serotonin System Stabilizer (SSS) -->
             <div class="fb-page">
               <div>
                 <span class="fb-kicker">Mechanism of Action • Part II</span>
@@ -791,7 +878,7 @@
               </div>
             </div>
 
-            <!-- Page 5: Affordability & Cost Advantage (LBL 4) -->
+            <!-- Page 5: Affordability & Cost Advantage -->
             <div class="fb-page">
               <div>
                 <span class="fb-kicker">Pharmacoeconomic Value</span>
@@ -821,7 +908,7 @@
               </div>
             </div>
 
-            <!-- Page 6: Formulations & Prescribing Info (Back Cover) -->
+            <!-- Page 6: Formulations & Prescribing Info -->
             <div class="fb-page fb-page-cover" data-density="hard">
               <div>
                 <span class="fb-kicker">Formulations &amp; Summary</span>
@@ -853,42 +940,56 @@
       </div>
     </section>
 
-    <!-- Brexpil News Corner (Initialized Empty as Requested) -->
+    <!-- Brexpil News Corner (Empty on Microsite + Separate Link for Doctor News Entries) -->
     <section id="news-corner" class="section-block">
       <div class="section-header">
         <div>
           <h2 class="section-title">Brexpil News Corner</h2>
           <p class="section-subtitle">Clinical updates, scientific symposia, and brand announcements</p>
         </div>
-      </div>
-
-      <!-- Empty state container; future news items can be injected here -->
-      <div id="newsContainer" class="news-empty-card">
-        <h3>No Updates Posted Yet</h3>
-        <p>The Brexpil News Corner is currently empty. Upcoming clinical highlights, CME announcements, and product updates will appear here soon.</p>
-      </div>
-    </section>
-
-    <!-- Doctors Directory (Synced with Secondary Submission Site) -->
-    <section id="doctors-panel" class="section-block">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Participating Doctors</h2>
-          <p class="section-subtitle">Clinicians registered through the Brexpil Doctor Submission Portal</p>
-        </div>
-        <a id="doctorHeaderBtn" href="#doctor-entry-site-url" target="_blank" rel="noopener noreferrer" class="btn-primary">
-          + Submit Doctor Information
+        <a id="newsPortalBtn" href="#doctor-news-site-url" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Open Doctor News Portal ↗
         </a>
       </div>
 
-      <div id="doctorsGrid" class="doctors-grid">
-        <div class="doctors-empty">
-          Loading registered doctors...
-        </div>
+      <div id="newsContainer" class="news-empty-card">
+        <h3>No News Entries Posted Here Yet</h3>
+        <p>The Brexpil News Corner on this microsite is currently empty. Doctors can submit and view news entries through the dedicated external portal.</p>
+        <a id="newsCardBtn" href="#doctor-news-site-url" target="_blank" rel="noopener noreferrer" class="btn-outline">
+          Go to Doctor News Portal ↗
+        </a>
       </div>
     </section>
 
   </main>
+
+  <!-- RTM Video Gallery Modal -->
+  <div id="rtmGalleryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rtmModalHeading">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+            <polyline points="17 2 12 7 7 2"></polyline>
+            <polygon points="10 11 15 14.5 10 18 10 11" fill="currentColor"></polygon>
+          </svg>
+          <h3 id="rtmModalHeading">RTM Video Gallery</h3>
+        </div>
+        <div class="modal-actions">
+          <a id="rtmUploadFormLink" href="#rtm-google-form-url" target="_blank" rel="noopener noreferrer" class="btn-upload-video">
+            + Upload RTM Video (Google Form)
+          </a>
+          <button type="button" id="closeRtmGalleryBtn" class="modal-close-btn" aria-label="Close RTM Gallery">&times;</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div id="rtmVideoGrid" class="video-gallery-grid">
+          <div class="gallery-empty">Loading RTM videos...</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <div class="footer-inner">
@@ -909,21 +1010,121 @@
      * ============================================================
      */
     const CONFIG = {
-      // 1. Google Form URL for rTMS Video submissions (linked to TV icon)
-      RTMS_GOOGLE_FORM_URL: "https://forms.gle/YOUR_RTMS_FORM_ID",
+      // 1. Google Form URL where RTM videos are uploaded/submitted
+      RTM_GOOGLE_FORM_URL: "https://forms.gle/YOUR_RTM_FORM_ID",
 
-      // 2. Hosted URL of your second site where doctors submit their info
-      DOCTOR_ENTRY_SITE_URL: "https://YOUR_USERNAME.github.io/brexpil-doctor-entry/",
+      // 2. Google Apps Script Web App URL returning JSON of RTM videos from the Google Form
+      RTM_VIDEOS_API_URL: "",
 
-      // 3. Google Apps Script Web App URL that returns JSON of submitted doctors
-      DOCTORS_DATA_API_URL: ""
+      // 3. Separate hosted site URL for Doctor News entries (not displayed on this microsite)
+      DOCTOR_NEWS_SITE_URL: "https://YOUR_USERNAME.github.io/brexpil-doctor-news/"
     };
 
-    // Apply external links
-    document.getElementById("rtmsNavLink").href = CONFIG.RTMS_GOOGLE_FORM_URL;
-    document.getElementById("rtmsCardLink").href = CONFIG.RTMS_GOOGLE_FORM_URL;
-    document.getElementById("doctorEntryCardLink").href = CONFIG.DOCTOR_ENTRY_SITE_URL;
-    document.getElementById("doctorHeaderBtn").href = CONFIG.DOCTOR_ENTRY_SITE_URL;
+    // Wire up external portal URLs
+    document.getElementById("rtmUploadFormLink").href = CONFIG.RTM_GOOGLE_FORM_URL;
+    document.getElementById("doctorNewsSiteCard").href = CONFIG.DOCTOR_NEWS_SITE_URL;
+    document.getElementById("newsPortalBtn").href = CONFIG.DOCTOR_NEWS_SITE_URL;
+    document.getElementById("newsCardBtn").href = CONFIG.DOCTOR_NEWS_SITE_URL;
+
+    /**
+     * ============================================================
+     * RTM VIDEO GALLERY MODAL & LOADER
+     * ============================================================
+     */
+    const rtmModal = document.getElementById("rtmGalleryModal");
+    let rtmVideosLoaded = false;
+
+    function openRtmGallery() {
+      rtmModal.classList.add("open");
+      if (!rtmVideosLoaded) {
+        loadRtmVideos();
+      }
+    }
+
+    function closeRtmGallery() {
+      rtmModal.classList.remove("open");
+    }
+
+    document.getElementById("openRtmGalleryNav").addEventListener("click", openRtmGallery);
+    document.getElementById("openRtmGalleryCard").addEventListener("click", openRtmGallery);
+    document.getElementById("closeRtmGalleryBtn").addEventListener("click", closeRtmGallery);
+
+    rtmModal.addEventListener("click", (e) => {
+      if (e.target === rtmModal) closeRtmGallery();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && rtmModal.classList.contains("open")) {
+        closeRtmGallery();
+      }
+    });
+
+    async function loadRtmVideos() {
+      const grid = document.getElementById("rtmVideoGrid");
+
+      if (!CONFIG.RTM_VIDEOS_API_URL) {
+        grid.innerHTML = `
+          <div class="gallery-empty">
+            <h4 style="color:#11445c; margin-bottom:0.4rem;">No RTM Videos Connected Yet</h4>
+            <p style="font-size:0.88rem; max-width:480px; margin:0 auto 1rem auto;">
+              Videos uploaded through the linked Google Form will automatically populate this gallery once the Apps Script feed URL is added.
+            </p>
+            <a href="${CONFIG.RTM_GOOGLE_FORM_URL}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              + Submit Video via Google Form
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      try {
+        const res = await fetch(CONFIG.RTM_VIDEOS_API_URL);
+        const videos = await res.json();
+        rtmVideosLoaded = true;
+
+        if (!Array.isArray(videos) || videos.length === 0) {
+          grid.innerHTML = `
+            <div class="gallery-empty">
+              <p>No RTM videos uploaded yet. Use the <strong>+ Upload RTM Video</strong> button above to add the first video.</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = videos.map((v) => {
+          const title = escapeHtml(v.title || "RTM Clinical Video");
+          const doctor = escapeHtml(v.doctor || "");
+          const embedUrl = formatVideoEmbedUrl(v.videoUrl || "");
+
+          return `
+            <article class="video-card">
+              <div class="video-embed-box">
+                <iframe src="${escapeHtml(embedUrl)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+              </div>
+              <div class="video-info">
+                <div class="video-title">${title}</div>
+                ${doctor ? `<div class="video-meta">Shared by ${doctor}</div>` : ""}
+              </div>
+            </article>
+          `;
+        }).join("");
+      } catch (err) {
+        grid.innerHTML = `<div class="gallery-empty">Unable to load RTM videos right now. Please try again later.</div>`;
+      }
+    }
+
+    // Converts Google Drive file links or YouTube links into clean embeddable preview URLs
+    function formatVideoEmbedUrl(url) {
+      const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (driveMatch && url.includes("drive.google.com")) {
+        return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+      }
+      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/);
+      if (ytMatch) {
+        return `https://www.youtube.com/embed/${ytMatch[1]}`;
+      }
+      return url;
+    }
 
     /**
      * ============================================================
@@ -971,70 +1172,11 @@
       document.getElementById("nextPageBtn").addEventListener("click", () => {
         pageFlip.flipNext();
       });
-
-      loadDoctorsDirectory();
     });
 
     function goToFlipPage(index) {
       if (pageFlip) {
         pageFlip.flip(index);
-      }
-    }
-
-    /**
-     * ============================================================
-     * DOCTORS DIRECTORY LOADER (Reads from Google Apps Script API)
-     * ============================================================
-     */
-    async function loadDoctorsDirectory() {
-      const grid = document.getElementById("doctorsGrid");
-
-      if (!CONFIG.DOCTORS_DATA_API_URL) {
-        grid.innerHTML = `
-          <div class="doctors-empty">
-            No doctor profiles displayed yet. Once a clinician submits their details via the
-            <a href="${CONFIG.DOCTOR_ENTRY_SITE_URL}" target="_blank" style="color:#175773; font-weight:600;">Doctor Registration Portal</a>,
-            their card will appear here automatically.
-          </div>
-        `;
-        return;
-      }
-
-      try {
-        const response = await fetch(CONFIG.DOCTORS_DATA_API_URL);
-        const doctors = await response.json();
-
-        if (!Array.isArray(doctors) || doctors.length === 0) {
-          grid.innerHTML = `<div class="doctors-empty">No doctor entries found yet.</div>`;
-          return;
-        }
-
-        grid.innerHTML = doctors.map((doc) => {
-          const name = escapeHtml(doc.name || "Doctor");
-          const specialty = escapeHtml(doc.specialty || "Psychiatrist / Neurologist");
-          const clinic = escapeHtml(doc.clinic || "");
-          const city = escapeHtml(doc.city || "");
-          const initials = name.replace(/^Dr\.?\s*/i, "").slice(0, 2).toUpperCase();
-
-          return `
-            <article class="doctor-card">
-              <div class="doctor-top">
-                ${doc.photoUrl
-                  ? `<img src="${escapeHtml(doc.photoUrl)}" alt="${name}" class="doctor-avatar" />`
-                  : `<div class="doctor-avatar">${initials}</div>`
-                }
-                <div>
-                  <div class="doctor-name">${name}</div>
-                  <div class="doctor-spec">${specialty}</div>
-                </div>
-              </div>
-              ${clinic ? `<div class="doctor-meta"><strong>Clinic / Hospital:</strong> ${clinic}</div>` : ""}
-              ${city ? `<div class="doctor-meta"><strong>City:</strong> ${city}</div>` : ""}
-            </article>
-          `;
-        }).join("");
-      } catch (err) {
-        grid.innerHTML = `<div class="doctors-empty">Unable to load doctor profiles right now. Please try again shortly.</div>`;
       }
     }
 
