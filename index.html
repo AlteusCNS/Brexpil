@@ -955,6 +955,9 @@
       HERO_BANNER_URL: "https://i.postimg.cc/QMkQbX8y/Screenshot-2026-12-18-175842.png"
     };
 
+    // Paste your deployed Google Apps Script Web App URL (ending in /exec) here
+    const SHEET_FEED_URL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+
     function hydrateBrandAssets() {
       const heroImg = document.getElementById("heroBannerImg");
       if (heroImg) heroImg.src = ASSETS.HERO_BANNER_URL;
@@ -977,13 +980,47 @@
 
     /**
      * ============================================================
-     * RTM VIDEO GALLERY MODAL (Ready for separate Sheet connector)
+     * RTM VIDEO GALLERY MODAL + GOOGLE SHEET FEED
      * ============================================================
      */
     const rtmModal = document.getElementById("rtmGalleryModal");
+    let rtmVideosLoaded = false;
+
+    async function loadRtmVideosFromSheet() {
+      const grid = document.getElementById("rtmVideoGrid");
+
+      if (!SHEET_FEED_URL || SHEET_FEED_URL.includes("YOUR_DEPLOYMENT_ID")) {
+        grid.innerHTML = `
+          <div class="gallery-empty">
+            <h4 style="color:#11445c; margin-bottom:0.35rem;">Sheet Feed Not Configured</h4>
+            <p style="font-size:0.88rem;">Add your Google Apps Script Web App URL to <code>SHEET_FEED_URL</code> in <code>index.html</code>.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (rtmVideosLoaded) return;
+
+      grid.innerHTML = `<div class="gallery-empty">Loading RTM videos...</div>`;
+
+      try {
+        const res = await fetch(SHEET_FEED_URL, { cache: "no-store" });
+        const videos = await res.json();
+        renderRtmVideos(videos);
+        rtmVideosLoaded = true;
+      } catch (err) {
+        grid.innerHTML = `
+          <div class="gallery-empty">
+            <h4 style="color:#11445c; margin-bottom:0.35rem;">Unable to Load RTM Videos</h4>
+            <p style="font-size:0.88rem;">Please check your Apps Script deployment URL and permissions.</p>
+          </div>
+        `;
+      }
+    }
 
     function openRtmGallery() {
       rtmModal.classList.add("open");
+      loadRtmVideosFromSheet();
     }
 
     function closeRtmGallery() {
