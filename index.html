@@ -486,7 +486,6 @@
     }
     .modal-dialog.player {
       max-width: 860px;
-      z-index: 1001;
     }
     #rtmPlayerModal {
       z-index: 1005;
@@ -975,7 +974,7 @@
       DIVISION_LOGO_URL: "https://i.postimg.cc/KYJhQvPd/Alteus-Cilapam.png",
       HERO_BANNER_URL: "https://i.postimg.cc/QMkQbX8y/Screenshot-2026-12-18-175842.png"
     };
-    const SHEET_FEED_URL = "https://script.google.com/macros/s/AKfycbymwvdU8PmcsYZ2iUAF80o6MtaKcSJEh7GZ8576rHi9EutCzXGDrPnkAi9FaJWOR-yn/exec";
+    const SHEET_FEED_URL = "https://script.google.com/macros/s/AKfycbwTcLqVJ3rfqD5aFeSliok27P2jJRv1Q303raDUJfI3_-UHh6CBW9iM8mIpJxLLobhJ/exec";
     function hydrateBrandAssets() {
       const heroImg = document.getElementById("heroBannerImg");
       if (heroImg) heroImg.src = ASSETS.HERO_BANNER_URL;
@@ -1148,20 +1147,24 @@
       const items = videos.map((v) => ({
         title: v.title || "RTM Clinical Video",
         doctor: v.doctor || "",
+        speciality: v.speciality || "",
         ...parseVideoMedia(v.videoUrl || "")
       }));
-      grid.innerHTML = items.map((v, idx) => `
-        <article class="video-card">
-          <button type="button" class="video-thumb-btn" data-video-index="${idx}" aria-label="Play ${escapeHtml(v.title)}">
-            ${v.thumbUrl ? `<img src="${escapeHtml(v.thumbUrl)}" alt="${escapeHtml(v.title)} thumbnail" loading="lazy" onerror="this.remove();" />` : ""}
-            <span class="video-play-badge" aria-hidden="true">▶</span>
-          </button>
-          <div class="video-info">
-            <div class="video-title">${escapeHtml(v.title)}</div>
-            ${v.doctor ? `<div class="video-meta">Shared by ${escapeHtml(v.doctor)}</div>` : ""}
-          </div>
-        </article>
-      `).join("");
+      grid.innerHTML = items.map((v, idx) => {
+        const metaParts = [v.doctor, v.speciality].filter(Boolean);
+        return `
+          <article class="video-card">
+            <button type="button" class="video-thumb-btn" data-video-index="${idx}" aria-label="Play ${escapeHtml(v.title)}">
+              ${v.thumbUrl ? `<img src="${escapeHtml(v.thumbUrl)}" alt="${escapeHtml(v.title)} thumbnail" loading="lazy" onerror="this.remove();" />` : ""}
+              <span class="video-play-badge" aria-hidden="true">▶</span>
+            </button>
+            <div class="video-info">
+              <div class="video-title">${escapeHtml(v.title)}</div>
+              ${metaParts.length ? `<div class="video-meta">${escapeHtml(metaParts.join(" • "))}</div>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
       grid.querySelectorAll(".video-thumb-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const item = items[Number(btn.dataset.videoIndex)];
