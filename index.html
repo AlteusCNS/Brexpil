@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brexpil | RTM TV &amp; News Corner</title>
+  <title>Brexpil | RTM TV, Information Centre &amp; News Corner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -89,11 +89,34 @@
       cursor: pointer;
     }
 
+    .masthead-banner {
+      background: linear-gradient(180deg, #ffffff 0%, #f3fafc 100%);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0.85rem 1.5rem;
+    }
+
+    .masthead-banner-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .masthead-banner-img {
+      display: block;
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+    }
+
     .container {
       max-width: 1120px;
       width: 100%;
       margin: 0 auto;
-      padding: 2.25rem 1.25rem 3.5rem;
+      padding: 2rem 1.25rem 3.5rem;
       flex: 1;
     }
 
@@ -116,12 +139,10 @@
       display: flex;
       align-items: center;
       gap: 1.1rem;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
-    .tv-block-btn:hover {
-      transform: translateY(-2px);
-    }
+    .tv-block-btn:hover { transform: translateY(-2px); }
 
     .tv-icon-box {
       width: 60px;
@@ -138,35 +159,60 @@
       font-size: 1.25rem;
       font-weight: 800;
       line-height: 1.2;
+      display: block;
     }
 
     .tv-block-sub {
       font-size: 0.88rem;
       color: #d9eef5;
       margin-top: 0.2rem;
+      display: block;
     }
 
-    .info-block {
+    .info-centre-btn {
       background: var(--white);
+      color: var(--teal-dark);
       border: 1px solid var(--border-light);
       border-radius: 18px;
       padding: 1.4rem 1.5rem;
+      text-align: left;
+      cursor: pointer;
       box-shadow: var(--shadow-sm);
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      align-items: center;
+      gap: 1.1rem;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .info-block h1 {
-      font-size: 1.35rem;
-      font-weight: 800;
+    .info-centre-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--teal-accent);
+    }
+
+    .info-icon-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: var(--cyan-soft);
       color: var(--teal-dark);
-      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    .info-block p {
-      font-size: 0.9rem;
+    .info-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+      display: block;
+    }
+
+    .info-sub {
+      font-size: 0.88rem;
       color: var(--text-muted);
+      margin-top: 0.2rem;
+      display: block;
     }
 
     .section-head {
@@ -288,9 +334,7 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    .video-info {
-      padding: 0.9rem 1.05rem;
-    }
+    .video-info { padding: 0.9rem 1.05rem; }
 
     .video-title {
       font-size: 0.96rem;
@@ -353,10 +397,7 @@
       gap: 1rem;
     }
 
-    .modal-header h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
+    .modal-header h3 { font-size: 1.05rem; font-weight: 700; }
 
     .modal-close-btn {
       background: rgba(255, 255, 255, 0.18);
@@ -370,9 +411,24 @@
       flex-shrink: 0;
     }
 
-    .modal-body {
-      padding: 1.4rem;
-      overflow-y: auto;
+    .modal-body { padding: 1.4rem; overflow-y: auto; }
+
+    .info-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .info-item {
+      border: 1px solid var(--border-light);
+      background: var(--cyan-tint);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--teal-dark);
+      margin-bottom: 0.2rem;
     }
 
     .player-stage {
@@ -437,6 +493,17 @@
     </div>
   </header>
 
+  <section class="masthead-banner" aria-label="Brexpil Masthead">
+    <div class="masthead-banner-inner">
+      <img
+        src="YOUR_BREXPIL_MASTHEAD_IMAGE_URL"
+        alt="Brexpil Masthead"
+        class="masthead-banner-img"
+        onerror="this.closest('.masthead-banner').style.display='none';"
+      />
+    </div>
+  </section>
+
   <main class="container">
     <section class="hub-blocks">
       <button type="button" id="openRtmGalleryBtn" class="tv-block-btn" aria-haspopup="dialog">
@@ -453,13 +520,22 @@
         </span>
       </button>
 
-      <div class="info-block">
-        <h1>Brexpil Clinical Hub</h1>
-        <p>Open <strong>RTM TV</strong> to browse video thumbnails, or click any <strong>News Corner</strong> card below to read full updates.</p>
-      </div>
+      <button type="button" id="openInfoCentreBtn" class="info-centre-btn" aria-haspopup="dialog">
+        <span class="info-icon-box" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </span>
+        <span>
+          <span class="info-title">Information Centre</span>
+          <span class="info-sub">Division guidance, prescribing notes &amp; resources</span>
+        </span>
+      </button>
     </section>
 
-    <section aria-labelledby="newsHeading">
+    <section id="newsSection" aria-labelledby="newsHeading">
       <div class="section-head">
         <h2 id="newsHeading">
           <img src="https://i.ibb.co/sd4NXv8q/20261214brexpil-VA1-0.png" alt="Brexpil" style="height:24px;width:auto;" />
@@ -471,6 +547,32 @@
       </div>
     </section>
   </main>
+
+  <!-- Information Centre Pop-up Modal -->
+  <div id="infoCentreModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoCentreTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="infoCentreTitle">Information Centre</h3>
+        <button type="button" id="closeInfoCentreBtn" class="modal-close-btn" aria-label="Close Information Centre">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-list">
+          <div class="info-item">
+            <strong>Division</strong>
+            Alteus Biogenics — Cilapam Division (Brexpil)
+          </div>
+          <div class="info-item">
+            <strong>RTM TV</strong>
+            Select the RTM TV block to view submitted clinician video thumbnails and play them inside the hub.
+          </div>
+          <div class="info-item">
+            <strong>News Corner</strong>
+            Select any News Corner card on the main page to read full clinical updates and announcements.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- RTM TV Thumbnail Gallery Pop-up Modal -->
   <div id="rtmGalleryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rtmGalleryTitle">
@@ -522,6 +624,7 @@
   <script>
     const API_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbymwvdU8PmcsYZ2iUAF80o6MtaKcSJEh7GZ8576rHi9EutCzXGDrPnkAi9FaJWOR-yn/exec";
 
+    const infoCentreModal = document.getElementById("infoCentreModal");
     const rtmGalleryModal = document.getElementById("rtmGalleryModal");
     const rtmPlayerModal = document.getElementById("rtmPlayerModal");
     const rtmPlayerStage = document.getElementById("rtmPlayerStage");
@@ -558,25 +661,21 @@
       return { embedUrl: cleanUrl, thumbUrl: "" };
     }
 
+    function openInfoCentre() { infoCentreModal.classList.add("open"); }
+    function closeInfoCentre() { infoCentreModal.classList.remove("open"); }
+
     function openRtmGallery() {
       rtmGalleryModal.classList.add("open");
-      if (!cachedVideos.length) {
-        loadRtmVideos();
-      } else {
-        renderRtmVideos(cachedVideos);
-      }
+      if (!cachedVideos.length) loadRtmVideos();
+      else renderRtmVideos(cachedVideos);
     }
-
-    function closeRtmGallery() {
-      rtmGalleryModal.classList.remove("open");
-    }
+    function closeRtmGallery() { rtmGalleryModal.classList.remove("open"); }
 
     function openRtmPlayer(title, embedUrl) {
       document.getElementById("rtmPlayerTitle").textContent = title || "RTM Clinical Video";
       rtmPlayerStage.innerHTML = `<iframe src="${escapeHtml(embedUrl)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
       rtmPlayerModal.classList.add("open");
     }
-
     function closeRtmPlayer() {
       rtmPlayerModal.classList.remove("open");
       rtmPlayerStage.innerHTML = "";
@@ -588,10 +687,11 @@
       document.getElementById("newsDetailBody").textContent = item.body || "";
       newsDetailModal.classList.add("open");
     }
+    function closeNewsDetail() { newsDetailModal.classList.remove("open"); }
 
-    function closeNewsDetail() {
-      newsDetailModal.classList.remove("open");
-    }
+    document.getElementById("openInfoCentreBtn").addEventListener("click", openInfoCentre);
+    document.getElementById("closeInfoCentreBtn").addEventListener("click", closeInfoCentre);
+    infoCentreModal.addEventListener("click", (e) => { if (e.target === infoCentreModal) closeInfoCentre(); });
 
     document.getElementById("openRtmGalleryBtn").addEventListener("click", openRtmGallery);
     document.getElementById("closeRtmGalleryBtn").addEventListener("click", closeRtmGallery);
@@ -607,6 +707,7 @@
       if (e.key === "Escape") {
         if (rtmPlayerModal.classList.contains("open")) closeRtmPlayer();
         else if (rtmGalleryModal.classList.contains("open")) closeRtmGallery();
+        else if (infoCentreModal.classList.contains("open")) closeInfoCentre();
         else if (newsDetailModal.classList.contains("open")) closeNewsDetail();
       }
     });
