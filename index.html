@@ -41,7 +41,7 @@
       line-height: 1.6;
     }
 
-    /* Inline Brand Logo & Division Wrappers */
+    /* Inline Brand Logo & Division Images */
     .inline-brand-logo {
       display: inline-block;
       height: 1.35em;
@@ -65,32 +65,16 @@
       border-radius: 5px;
     }
 
-    .division-logo-wrapper {
-      background: var(--white);
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      padding: 0.28rem 0.65rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      vertical-align: middle;
-      box-shadow: 0 2px 8px rgba(17, 68, 92, 0.06);
-    }
-
-    .division-logo-wrapper.sm {
-      padding: 0.18rem 0.45rem;
-      border-radius: 7px;
-    }
-
-    .division-logo-wrapper img {
-      height: 26px;
+    .division-logo-img {
+      display: inline-block;
+      height: 32px;
       width: auto;
+      vertical-align: middle;
       object-fit: contain;
-      display: block;
     }
 
-    .division-logo-wrapper.sm img {
-      height: 16px;
+    .division-logo-img.sm {
+      height: 20px;
     }
 
     .fallback-text {
@@ -973,8 +957,8 @@
 
       document.querySelectorAll(".js-division-logo").forEach((el) => {
         const size = el.dataset.size || "";
-        const wrapCls = size === "sm" ? "division-logo-wrapper sm" : "division-logo-wrapper";
-        el.innerHTML = `<span class="${wrapCls}"><img src="${ASSETS.DIVISION_LOGO_URL}" alt="Division Logo" onerror="this.outerHTML='<span class=fallback-text>Division</span>'" /></span>`;
+        const cls = size === "sm" ? "division-logo-img sm" : "division-logo-img";
+        el.innerHTML = `<img src="${ASSETS.DIVISION_LOGO_URL}" alt="Division Logo" class="${cls}" onerror="this.outerHTML='<span class=fallback-text>Division</span>'" />`;
       });
     }
 
