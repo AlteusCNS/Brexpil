@@ -23,24 +23,20 @@
       --shadow-sm: 0 4px 14px rgba(17, 68, 92, 0.06);
       --shadow-md: 0 12px 32px rgba(17, 68, 92, 0.14);
     }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-
     html {
       scroll-behavior: smooth;
     }
-
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text-main);
       background-color: #f8fbfc;
       line-height: 1.6;
     }
-
     /* Inline Brand Logo & Division Images */
     .inline-brand-logo {
       display: inline-block;
@@ -49,22 +45,18 @@
       vertical-align: middle;
       object-fit: contain;
     }
-
     .inline-brand-logo.lg {
       height: 44px;
     }
-
     .inline-brand-logo.fb {
       height: 30px;
     }
-
     .inline-brand-logo.cost {
       height: 22px;
       background: var(--white);
       padding: 2px 6px;
       border-radius: 5px;
     }
-
     .division-logo-img {
       display: inline-block;
       height: 32px;
@@ -72,17 +64,14 @@
       vertical-align: middle;
       object-fit: contain;
     }
-
     .division-logo-img.sm {
       height: 20px;
     }
-
     .fallback-text {
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--teal-primary);
     }
-
     /* Navigation Bar */
     .navbar {
       position: sticky;
@@ -93,7 +82,6 @@
       border-bottom: 1px solid var(--border-light);
       padding: 0.75rem 1.5rem;
     }
-
     .nav-inner {
       max-width: 1200px;
       margin: 0 auto;
@@ -103,21 +91,18 @@
       gap: 1rem;
       flex-wrap: wrap;
     }
-
     .brand-lockup {
       display: flex;
       align-items: center;
       gap: 0.85rem;
       text-decoration: none;
     }
-
     .nav-links {
       display: flex;
       align-items: center;
       gap: 1.25rem;
       flex-wrap: wrap;
     }
-
     .nav-links a {
       text-decoration: none;
       color: var(--text-main);
@@ -125,11 +110,9 @@
       font-weight: 600;
       transition: color 0.2s;
     }
-
     .nav-links a:hover {
       color: var(--teal-accent);
     }
-
     /* RTM Television Button */
     .rtm-tv-btn {
       display: inline-flex;
@@ -148,30 +131,25 @@
       box-shadow: var(--shadow-sm);
       transition: transform 0.2s, box-shadow 0.2s;
     }
-
     .rtm-tv-btn:hover {
       transform: translateY(-1px);
       box-shadow: var(--shadow-md);
     }
-
     .rtm-tv-btn svg {
       width: 18px;
       height: 18px;
       flex-shrink: 0;
     }
-
     /* Master Hero Visual */
     .hero-section {
       width: 100%;
       background: linear-gradient(180deg, #e9f5f9 0%, #f8fbfc 100%);
       border-bottom: 1px solid var(--border-light);
     }
-
     .hero-container {
       max-width: 1280px;
       margin: 0 auto;
     }
-
     .hero-banner-img {
       width: 100%;
       height: auto;
@@ -181,25 +159,21 @@
       image-rendering: -webkit-optimize-contrast;
       filter: contrast(1.04) saturate(1.04);
     }
-
     .hero-fallback {
       display: none;
       padding: 3.5rem 1.5rem;
       text-align: center;
       background: radial-gradient(circle at top right, #d4edf5, #f2f9fb);
     }
-
     /* Main Container & Sections */
     .container {
       max-width: 1200px;
       margin: 0 auto;
       padding: 3rem 1.5rem;
     }
-
     .section-block {
       margin-bottom: 4rem;
     }
-
     .section-header {
       display: flex;
       align-items: flex-end;
@@ -210,7 +184,6 @@
       border-bottom: 2px solid var(--cyan-soft);
       flex-wrap: wrap;
     }
-
     .section-title {
       font-size: 1.55rem;
       font-weight: 800;
@@ -221,7 +194,6 @@
       gap: 0.5rem;
       flex-wrap: wrap;
     }
-
     .section-subtitle {
       font-size: 0.92rem;
       color: var(--text-muted);
@@ -231,7 +203,6 @@
       gap: 0.35rem;
       flex-wrap: wrap;
     }
-
     /* Information Centre Flipbook */
     .flipbook-wrapper {
       background: var(--white);
@@ -243,7 +214,6 @@
       flex-direction: column;
       align-items: center;
     }
-
     .flipbook-tabs {
       display: flex;
       gap: 0.5rem;
@@ -251,7 +221,6 @@
       justify-content: center;
       margin-bottom: 1.25rem;
     }
-
     .tab-pill {
       background: var(--cyan-tint);
       border: 1px solid var(--border-light);
@@ -263,14 +232,12 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-
     .tab-pill:hover,
     .tab-pill.active {
       background: var(--teal-primary);
       color: var(--white);
       border-color: var(--teal-primary);
     }
-
     .book-stage {
       width: 100%;
       display: flex;
@@ -279,7 +246,6 @@
       overflow: hidden;
       padding: 0.5rem 0;
     }
-
     .fb-page {
       background: linear-gradient(160deg, #ffffff 0%, #f1f9fc 100%);
       border: 1px solid #cfe3eb;
@@ -290,12 +256,10 @@
       box-shadow: inset 0 0 24px rgba(23, 87, 115, 0.04);
       overflow-y: auto;
     }
-
     .fb-page-cover {
       background: linear-gradient(145deg, #e5f4f8 0%, #ffffff 55%, #dff1f7 100%);
       border-left: 5px solid var(--teal-dark);
     }
-
     .fb-kicker {
       display: inline-block;
       font-size: 0.72rem;
@@ -308,7 +272,6 @@
       border-radius: 6px;
       margin-bottom: 0.6rem;
     }
-
     .fb-title {
       font-size: 1.25rem;
       font-weight: 800;
@@ -320,14 +283,12 @@
       gap: 0.4rem;
       flex-wrap: wrap;
     }
-
     .fb-lead {
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--teal-primary);
       margin-bottom: 0.85rem;
     }
-
     .fb-list {
       list-style: none;
       display: flex;
@@ -335,14 +296,12 @@
       gap: 0.55rem;
       margin-bottom: 0.85rem;
     }
-
     .fb-list li {
       font-size: 0.83rem;
       color: var(--text-main);
       padding-left: 1.15rem;
       position: relative;
     }
-
     .fb-list li::before {
       content: "✓";
       position: absolute;
@@ -350,7 +309,6 @@
       color: var(--teal-accent);
       font-weight: 800;
     }
-
     .fb-highlight-box {
       background: var(--white);
       border: 1px solid var(--border-light);
@@ -359,25 +317,21 @@
       padding: 0.75rem 0.9rem;
       margin-bottom: 0.75rem;
     }
-
     .fb-highlight-box h4 {
       font-size: 0.84rem;
       color: var(--teal-dark);
       margin-bottom: 0.2rem;
     }
-
     .fb-highlight-box p {
       font-size: 0.78rem;
       color: var(--text-muted);
     }
-
     .cost-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0.65rem;
       margin: 0.75rem 0;
     }
-
     .cost-box {
       border-radius: 10px;
       padding: 0.85rem;
@@ -388,23 +342,19 @@
       align-items: center;
       justify-content: center;
     }
-
     .cost-box.brand {
       background: var(--teal-dark);
       color: var(--white);
     }
-
     .cost-box.other {
       background: #f4f7f9;
       color: var(--text-muted);
     }
-
     .cost-price {
       font-size: 1.2rem;
       font-weight: 800;
       margin: 0.25rem 0;
     }
-
     .fb-footer {
       border-top: 1px solid var(--border-light);
       padding-top: 0.5rem;
@@ -415,14 +365,12 @@
       font-size: 0.68rem;
       color: var(--text-muted);
     }
-
     .fb-controls {
       display: flex;
       align-items: center;
       gap: 1rem;
       margin-top: 1.25rem;
     }
-
     .btn-outline {
       background: var(--white);
       border: 1px solid var(--teal-primary);
@@ -434,12 +382,10 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-
     .btn-outline:hover {
       background: var(--teal-primary);
       color: var(--white);
     }
-
     .page-counter {
       font-size: 0.85rem;
       font-weight: 600;
@@ -447,14 +393,12 @@
       min-width: 90px;
       text-align: center;
     }
-
     /* News Corner */
     .news-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 1.15rem;
     }
-
     .news-card {
       background: var(--white);
       border: 1px solid var(--border-light);
@@ -469,20 +413,17 @@
       text-align: left;
       transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
-
     .news-card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
       border-color: var(--teal-accent);
     }
-
     .news-card-headline {
       font-size: 1.05rem;
       font-weight: 800;
       color: var(--teal-dark);
       line-height: 1.35;
     }
-
     .news-card-excerpt {
       font-size: 0.88rem;
       color: var(--text-muted);
@@ -491,13 +432,11 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-
     .news-card-cta {
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--teal-accent);
     }
-
     .news-empty-card {
       background: var(--white);
       border: 1.5px dashed #b9d6e2;
@@ -506,19 +445,16 @@
       text-align: center;
       color: var(--text-muted);
     }
-
     .news-empty-card h3 {
       color: var(--teal-dark);
       font-size: 1.05rem;
       margin-bottom: 0.35rem;
     }
-
     .news-empty-card p {
       font-size: 0.88rem;
       max-width: 500px;
       margin: 0 auto;
     }
-
     /* Modals */
     .modal-backdrop {
       position: fixed;
@@ -531,11 +467,9 @@
       justify-content: center;
       padding: 1rem;
     }
-
     .modal-backdrop.open {
       display: flex;
     }
-
     .modal-dialog {
       background: var(--white);
       width: 100%;
@@ -547,11 +481,16 @@
       flex-direction: column;
       overflow: hidden;
     }
-
     .modal-dialog.narrow {
       max-width: 660px;
     }
-
+    .modal-dialog.player {
+      max-width: 860px;
+      z-index: 1001;
+    }
+    #rtmPlayerModal {
+      z-index: 1005;
+    }
     .modal-header {
       padding: 1.15rem 1.5rem;
       background: var(--teal-dark);
@@ -561,18 +500,15 @@
       justify-content: space-between;
       gap: 1rem;
     }
-
     .modal-header-title {
       display: flex;
       align-items: center;
       gap: 0.65rem;
     }
-
     .modal-header-title h3 {
       font-size: 1.15rem;
       font-weight: 700;
     }
-
     .modal-close-btn {
       background: rgba(255, 255, 255, 0.16);
       border: none;
@@ -584,17 +520,14 @@
       line-height: 1;
       cursor: pointer;
     }
-
     .modal-close-btn:hover {
       background: rgba(255, 255, 255, 0.28);
     }
-
     .modal-body {
       padding: 1.5rem;
       overflow-y: auto;
       background: #f6fafc;
     }
-
     .news-popup-headline {
       font-size: 1.35rem;
       font-weight: 800;
@@ -602,13 +535,11 @@
       margin-bottom: 0.5rem;
       line-height: 1.3;
     }
-
     .news-popup-meta {
       font-size: 0.8rem;
       color: var(--text-muted);
       margin-bottom: 1rem;
     }
-
     .news-popup-body {
       background: var(--white);
       border: 1px solid var(--border-light);
@@ -618,13 +549,11 @@
       color: var(--text-main);
       white-space: pre-line;
     }
-
     .video-gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 1.25rem;
     }
-
     .video-card {
       background: var(--white);
       border: 1px solid var(--border-light);
@@ -634,14 +563,48 @@
       display: flex;
       flex-direction: column;
     }
-
+    .video-thumb-btn {
+      position: relative;
+      width: 100%;
+      padding: 0;
+      padding-top: 56.25%;
+      border: 0;
+      background: #0d232e;
+      cursor: pointer;
+      display: block;
+      overflow: hidden;
+    }
+    .video-thumb-btn img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .video-play-badge {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: rgba(17, 68, 92, 0.92);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
     .video-embed-box {
       position: relative;
       width: 100%;
       padding-top: 56.25%;
       background: #0d232e;
+      border-radius: 12px;
+      overflow: hidden;
     }
-
     .video-embed-box iframe {
       position: absolute;
       inset: 0;
@@ -649,23 +612,19 @@
       height: 100%;
       border: 0;
     }
-
     .video-info {
       padding: 0.95rem 1rem;
     }
-
     .video-title {
       font-size: 0.95rem;
       font-weight: 700;
       color: var(--teal-dark);
       margin-bottom: 0.25rem;
     }
-
     .video-meta {
       font-size: 0.8rem;
       color: var(--text-muted);
     }
-
     .gallery-empty {
       grid-column: 1 / -1;
       background: var(--white);
@@ -675,7 +634,6 @@
       text-align: center;
       color: var(--text-muted);
     }
-
     /* Footer */
     footer {
       background: var(--teal-dark);
@@ -683,7 +641,6 @@
       padding: 2.25rem 1.5rem;
       font-size: 0.82rem;
     }
-
     .footer-inner {
       max-width: 1200px;
       margin: 0 auto;
@@ -693,14 +650,12 @@
       gap: 1.5rem;
       flex-wrap: wrap;
     }
-
     .footer-brand {
       display: flex;
       align-items: center;
       gap: 0.85rem;
       flex-wrap: wrap;
     }
-
     .footer-logo-wrap {
       background: var(--white);
       padding: 0.35rem 0.65rem;
@@ -708,13 +663,11 @@
       display: inline-flex;
       align-items: center;
     }
-
     .footer-logo-wrap img {
       height: 30px;
       width: auto;
       display: block;
     }
-
     .rx-notice {
       max-width: 640px;
       font-size: 0.76rem;
@@ -724,7 +677,6 @@
   </style>
 </head>
 <body>
-
   <!-- Top Navigation -->
   <header class="navbar">
     <div class="nav-inner">
@@ -732,11 +684,9 @@
         <span class="js-brand-logo" data-size="lg"></span>
         <span class="js-division-logo"></span>
       </a>
-
       <nav class="nav-links">
         <a href="#information-centre">Information Centre</a>
         <a href="#news-corner"><span class="js-brand-logo"></span> News Corner</a>
-
         <button type="button" id="openRtmGalleryNav" class="rtm-tv-btn" title="Open RTM Video Gallery">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
@@ -748,7 +698,6 @@
       </nav>
     </div>
   </header>
-
   <!-- Master Top Visual -->
   <section class="hero-section">
     <div class="hero-container">
@@ -767,9 +716,7 @@
       </div>
     </div>
   </section>
-
   <main class="container">
-
     <!-- Information Centre (Flipbook) -->
     <section id="information-centre" class="section-block">
       <div class="section-header">
@@ -778,7 +725,6 @@
           <p class="section-subtitle">Interactive clinical monograph &amp; scientific literature flipbook for <span class="js-brand-logo"></span> (Brexpiprazole)</p>
         </div>
       </div>
-
       <div class="flipbook-wrapper">
         <div class="flipbook-tabs">
           <button class="tab-pill active" onclick="goToFlipPage(0)">Cover &amp; Overview</button>
@@ -788,7 +734,6 @@
           <button class="tab-pill" onclick="goToFlipPage(4)">Affordability &amp; Savings</button>
           <button class="tab-pill" onclick="goToFlipPage(5)">Formulations &amp; Pack</button>
         </div>
-
         <div class="book-stage">
           <div id="brexpilFlipbook">
             <!-- Page 1: Cover -->
@@ -812,7 +757,6 @@
                 <span>Page 1 of 6</span>
               </div>
             </div>
-
             <!-- Page 2: USFDA Indications -->
             <div class="fb-page">
               <div>
@@ -837,7 +781,6 @@
                 <span>Page 2 of 6</span>
               </div>
             </div>
-
             <!-- Page 3: Dopamine System Stabilizer (DSS) -->
             <div class="fb-page">
               <div>
@@ -859,7 +802,6 @@
                 <span>Page 3 of 6</span>
               </div>
             </div>
-
             <!-- Page 4: Serotonin System Stabilizer (SSS) -->
             <div class="fb-page">
               <div>
@@ -884,7 +826,6 @@
                 <span>Page 4 of 6</span>
               </div>
             </div>
-
             <!-- Page 5: Affordability & Cost Advantage -->
             <div class="fb-page">
               <div>
@@ -914,7 +855,6 @@
                 <span>Page 5 of 6</span>
               </div>
             </div>
-
             <!-- Page 6: Formulations & Prescribing Info -->
             <div class="fb-page fb-page-cover" data-density="hard">
               <div>
@@ -937,7 +877,6 @@
             </div>
           </div>
         </div>
-
         <div class="fb-controls">
           <button class="btn-outline" id="prevPageBtn">← Previous</button>
           <span class="page-counter" id="pageCounter">Page 1 / 6</span>
@@ -945,7 +884,6 @@
         </div>
       </div>
     </section>
-
     <!-- News Corner (Pop-up View on Click) -->
     <section id="news-corner" class="section-block">
       <div class="section-header">
@@ -953,16 +891,14 @@
           <h2 class="section-title"><span class="js-brand-logo" data-size="fb"></span> News Corner</h2>
           <p class="section-subtitle">Click any headline to read the full news item in a pop-up</p>
         </div>
+        <button type="button" id="refreshFeedBtn" class="btn-outline">Refresh Feed</button>
       </div>
-
       <div id="newsContainer" class="news-empty-card">
         <h3>No News Entries Posted Yet</h3>
         <p>The <span class="js-brand-logo"></span> News Corner is currently empty. Published items will appear here and open in a pop-up when clicked.</p>
       </div>
     </section>
-
   </main>
-
   <!-- News Pop-up Modal -->
   <div id="newsPopupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="newsPopupHeadline">
     <div class="modal-dialog narrow">
@@ -979,8 +915,7 @@
       </div>
     </div>
   </div>
-
-  <!-- RTM Video Gallery Modal -->
+  <!-- RTM Video Gallery Modal (Thumbnails) -->
   <div id="rtmGalleryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rtmModalHeading">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -994,7 +929,6 @@
         </div>
         <button type="button" id="closeRtmGalleryBtn" class="modal-close-btn" aria-label="Close RTM Gallery">&times;</button>
       </div>
-
       <div class="modal-body">
         <div id="rtmVideoGrid" class="video-gallery-grid">
           <div class="gallery-empty">
@@ -1005,7 +939,20 @@
       </div>
     </div>
   </div>
-
+  <!-- RTM Video Player Modal (Nested Pop-up) -->
+  <div id="rtmPlayerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rtmPlayerHeading">
+    <div class="modal-dialog player">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <h3 id="rtmPlayerHeading">RTM Video Player</h3>
+        </div>
+        <button type="button" id="closeRtmPlayerBtn" class="modal-close-btn" aria-label="Close Video Player">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="rtmPlayerStage" class="video-embed-box"></div>
+      </div>
+    </div>
+  </div>
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
@@ -1022,36 +969,29 @@
       </div>
     </div>
   </footer>
-
   <script>
     const ASSETS = {
       BRAND_LOGO_URL: "https://i.ibb.co/sd4NXv8q/20261214brexpil-VA1-0.png",
       DIVISION_LOGO_URL: "https://i.postimg.cc/KYJhQvPd/Alteus-Cilapam.png",
       HERO_BANNER_URL: "https://i.postimg.cc/QMkQbX8y/Screenshot-2026-12-18-175842.png"
     };
-
-    const SHEET_FEED_URL = "https://script.google.com/macros/s/AKfycbwNJA0KrzDjtMgvDOUuasnWJvoPbltG-1NnX65M6cs6mnQEZazIi6hnFOLY7oSqUHSU/exec";
-
+    const SHEET_FEED_URL = "https://script.google.com/macros/s/AKfycbymwvdU8PmcsYZ2iUAF80o6MtaKcSJEh7GZ8576rHi9EutCzXGDrPnkAi9FaJWOR-yn/exec";
     function hydrateBrandAssets() {
       const heroImg = document.getElementById("heroBannerImg");
       if (heroImg) heroImg.src = ASSETS.HERO_BANNER_URL;
-
       const footerLogo = document.getElementById("footerBrandLogo");
       if (footerLogo) footerLogo.src = ASSETS.BRAND_LOGO_URL;
-
       document.querySelectorAll(".js-brand-logo").forEach((el) => {
         const size = el.dataset.size || "";
         const cls = size ? `inline-brand-logo ${size}` : "inline-brand-logo";
         el.innerHTML = `<img src="${ASSETS.BRAND_LOGO_URL}" alt="Brand Logo" class="${cls}" onerror="this.outerHTML='<span class=fallback-text>TM</span>'" />`;
       });
-
       document.querySelectorAll(".js-division-logo").forEach((el) => {
         const size = el.dataset.size || "";
         const cls = size === "sm" ? "division-logo-img sm" : "division-logo-img";
         el.innerHTML = `<img src="${ASSETS.DIVISION_LOGO_URL}" alt="Division Logo" class="${cls}" onerror="this.outerHTML='<span class=fallback-text>Division</span>'" />`;
       });
     }
-
     /**
      * ============================================================
      * NEWS CORNER POP-UP MODAL
@@ -1059,27 +999,22 @@
      */
     const newsPopupModal = document.getElementById("newsPopupModal");
     let newsItemsCache = [];
-
     function openNewsPopup(item) {
       document.getElementById("newsPopupHeadline").textContent = item.headline || "Brexpil Update";
       document.getElementById("newsPopupMeta").textContent = item.date ? `Published: ${item.date}` : "";
       document.getElementById("newsPopupBody").textContent = item.body || "";
       newsPopupModal.classList.add("open");
     }
-
     function closeNewsPopup() {
       newsPopupModal.classList.remove("open");
     }
-
     document.getElementById("closeNewsPopupBtn").addEventListener("click", closeNewsPopup);
     newsPopupModal.addEventListener("click", (e) => {
       if (e.target === newsPopupModal) closeNewsPopup();
     });
-
     function renderNewsCorner(items) {
       const container = document.getElementById("newsContainer");
       newsItemsCache = Array.isArray(items) ? items : [];
-
       if (newsItemsCache.length === 0) {
         container.className = "news-empty-card";
         container.innerHTML = `
@@ -1089,7 +1024,6 @@
         hydrateBrandAssets();
         return;
       }
-
       container.className = "news-grid";
       container.innerHTML = newsItemsCache.map((item, idx) => `
         <button type="button" class="news-card" data-news-index="${idx}">
@@ -1100,7 +1034,6 @@
           <div class="news-card-cta">Open Pop-up →</div>
         </button>
       `).join("");
-
       container.querySelectorAll(".news-card").forEach((card) => {
         card.addEventListener("click", () => {
           const item = newsItemsCache[Number(card.dataset.newsIndex)];
@@ -1108,38 +1041,58 @@
         });
       });
     }
-
     async function loadNewsFromSheet() {
       try {
         const res = await fetch(`${SHEET_FEED_URL}?type=news`, { cache: "no-store" });
         const data = await res.json();
-        if (Array.isArray(data) && data.length > 0 && "headline" in data[0]) {
+        if (Array.isArray(data) && data.length > 0 && ("headline" in data[0] || "body" in data[0])) {
           renderNewsCorner(data);
         }
       } catch {
-        // Keep empty state if feed hasn't added ?type=news support yet
+        // Keep empty state if feed hasn't returned news items yet
       }
     }
-
     /**
      * ============================================================
-     * RTM VIDEO GALLERY MODAL + APPS SCRIPT FEED
+     * RTM VIDEO GALLERY MODAL + NESTED PLAYER MODAL
      * ============================================================
      */
     const rtmModal = document.getElementById("rtmGalleryModal");
-    let rtmVideosLoaded = false;
-
-    async function loadRtmVideosFromSheet() {
+    const rtmPlayerModal = document.getElementById("rtmPlayerModal");
+    const rtmPlayerStage = document.getElementById("rtmPlayerStage");
+    let rtmVideosCache = [];
+    function parseVideoMedia(url) {
+      const clean = String(url || "").trim();
+      const driveMatch = clean.match(/\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (driveMatch && clean.includes("drive.google.com")) {
+        const id = driveMatch[1];
+        return {
+          embedUrl: `https://drive.google.com/file/d/${id}/preview`,
+          thumbUrl: `https://drive.google.com/thumbnail?id=${id}&sz=w640`
+        };
+      }
+      const ytMatch = clean.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]+)/);
+      if (ytMatch) {
+        const id = ytMatch[1];
+        return {
+          embedUrl: `https://www.youtube.com/embed/${id}?autoplay=1`,
+          thumbUrl: `https://img.youtube.com/vi/${id}/hqdefault.jpg`
+        };
+      }
+      return { embedUrl: clean, thumbUrl: "" };
+    }
+    async function loadRtmVideosFromSheet(forceRefresh = false) {
       const grid = document.getElementById("rtmVideoGrid");
-      if (rtmVideosLoaded) return;
-
+      if (!forceRefresh && rtmVideosCache.length > 0) {
+        renderRtmVideos(rtmVideosCache);
+        return;
+      }
       grid.innerHTML = `<div class="gallery-empty">Loading RTM videos...</div>`;
-
       try {
-        const res = await fetch(SHEET_FEED_URL, { cache: "no-store" });
+        const res = await fetch(`${SHEET_FEED_URL}?type=rtm`, { cache: "no-store" });
         const videos = await res.json();
-        renderRtmVideos(videos);
-        rtmVideosLoaded = true;
+        rtmVideosCache = Array.isArray(videos) ? videos : [];
+        renderRtmVideos(rtmVideosCache);
       } catch {
         grid.innerHTML = `
           <div class="gallery-empty">
@@ -1149,42 +1102,38 @@
         `;
       }
     }
-
     function openRtmGallery() {
       rtmModal.classList.add("open");
-      loadRtmVideosFromSheet();
+      loadRtmVideosFromSheet(false);
     }
-
     function closeRtmGallery() {
       rtmModal.classList.remove("open");
     }
-
+    function openRtmPlayer(title, embedUrl) {
+      document.getElementById("rtmPlayerHeading").textContent = title || "RTM Video Player";
+      rtmPlayerStage.innerHTML = `<iframe src="${escapeHtml(embedUrl)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+      rtmPlayerModal.classList.add("open");
+    }
+    function closeRtmPlayer() {
+      rtmPlayerModal.classList.remove("open");
+      rtmPlayerStage.innerHTML = "";
+    }
     document.getElementById("openRtmGalleryNav").addEventListener("click", openRtmGallery);
     document.getElementById("closeRtmGalleryBtn").addEventListener("click", closeRtmGallery);
-
     rtmModal.addEventListener("click", (e) => {
       if (e.target === rtmModal) closeRtmGallery();
     });
-
+    document.getElementById("closeRtmPlayerBtn").addEventListener("click", closeRtmPlayer);
+    rtmPlayerModal.addEventListener("click", (e) => {
+      if (e.target === rtmPlayerModal) closeRtmPlayer();
+    });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (newsPopupModal.classList.contains("open")) closeNewsPopup();
-        if (rtmModal.classList.contains("open")) closeRtmGallery();
+        if (rtmPlayerModal.classList.contains("open")) closeRtmPlayer();
+        else if (rtmModal.classList.contains("open")) closeRtmGallery();
+        else if (newsPopupModal.classList.contains("open")) closeNewsPopup();
       }
     });
-
-    function formatVideoEmbedUrl(url) {
-      const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (driveMatch && url.includes("drive.google.com")) {
-        return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
-      }
-      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/);
-      if (ytMatch) {
-        return `https://www.youtube.com/embed/${ytMatch[1]}`;
-      }
-      return url;
-    }
-
     function renderRtmVideos(videos) {
       const grid = document.getElementById("rtmVideoGrid");
       if (!Array.isArray(videos) || videos.length === 0) {
@@ -1196,40 +1145,45 @@
         `;
         return;
       }
-
-      grid.innerHTML = videos.map((v) => {
-        const title = escapeHtml(v.title || "RTM Clinical Video");
-        const doctor = escapeHtml(v.doctor || "");
-        const embedUrl = formatVideoEmbedUrl(v.videoUrl || "");
-
-        return `
-          <article class="video-card">
-            <div class="video-embed-box">
-              <iframe src="${escapeHtml(embedUrl)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
-            </div>
-            <div class="video-info">
-              <div class="video-title">${title}</div>
-              ${doctor ? `<div class="video-meta">Shared by ${doctor}</div>` : ""}
-            </div>
-          </article>
-        `;
-      }).join("");
+      const items = videos.map((v) => ({
+        title: v.title || "RTM Clinical Video",
+        doctor: v.doctor || "",
+        ...parseVideoMedia(v.videoUrl || "")
+      }));
+      grid.innerHTML = items.map((v, idx) => `
+        <article class="video-card">
+          <button type="button" class="video-thumb-btn" data-video-index="${idx}" aria-label="Play ${escapeHtml(v.title)}">
+            ${v.thumbUrl ? `<img src="${escapeHtml(v.thumbUrl)}" alt="${escapeHtml(v.title)} thumbnail" loading="lazy" onerror="this.remove();" />` : ""}
+            <span class="video-play-badge" aria-hidden="true">▶</span>
+          </button>
+          <div class="video-info">
+            <div class="video-title">${escapeHtml(v.title)}</div>
+            ${v.doctor ? `<div class="video-meta">Shared by ${escapeHtml(v.doctor)}</div>` : ""}
+          </div>
+        </article>
+      `).join("");
+      grid.querySelectorAll(".video-thumb-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = items[Number(btn.dataset.videoIndex)];
+          if (item && item.embedUrl) openRtmPlayer(item.title, item.embedUrl);
+        });
+      });
     }
-
+    document.getElementById("refreshFeedBtn").addEventListener("click", () => {
+      loadNewsFromSheet();
+      loadRtmVideosFromSheet(true);
+    });
     /**
      * ============================================================
      * FLIPBOOK INITIALIZATION (StPageFlip)
      * ============================================================
      */
     let pageFlip;
-
     document.addEventListener("DOMContentLoaded", () => {
       hydrateBrandAssets();
       loadNewsFromSheet();
-
       const bookEl = document.getElementById("brexpilFlipbook");
       const isMobile = window.innerWidth < 768;
-
       pageFlip = new St.PageFlip(bookEl, {
         width: isMobile ? 320 : 440,
         height: isMobile ? 480 : 540,
@@ -1243,36 +1197,28 @@
         mobileScrollSupport: false,
         usePortrait: isMobile
       });
-
       pageFlip.loadFromHTML(document.querySelectorAll(".fb-page"));
-
       const updateCounter = () => {
         const current = pageFlip.getCurrentPageIndex() + 1;
         const total = pageFlip.getPageCount();
         document.getElementById("pageCounter").textContent = `Page ${current} / ${total}`;
-
         document.querySelectorAll(".tab-pill").forEach((btn, idx) => {
           btn.classList.toggle("active", idx === pageFlip.getCurrentPageIndex());
         });
       };
-
       pageFlip.on("flip", updateCounter);
-
       document.getElementById("prevPageBtn").addEventListener("click", () => {
         pageFlip.flipPrev();
       });
-
       document.getElementById("nextPageBtn").addEventListener("click", () => {
         pageFlip.flipNext();
       });
     });
-
     function goToFlipPage(index) {
       if (pageFlip) {
         pageFlip.flip(index);
       }
     }
-
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, "&amp;")
