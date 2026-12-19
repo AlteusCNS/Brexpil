@@ -77,13 +77,6 @@
       object-fit: contain;
     }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-
     .btn-nav {
       background: var(--cyan-tint);
       color: var(--teal-dark);
@@ -94,13 +87,6 @@
       font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
-      text-decoration: none;
-    }
-
-    .btn-nav.primary {
-      background: linear-gradient(135deg, var(--teal-dark), var(--teal-accent));
-      color: var(--white);
-      border: none;
     }
 
     .container {
@@ -111,31 +97,76 @@
       flex: 1;
     }
 
-    .hero {
+    .hub-blocks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 2rem;
+    }
+
+    .tv-block-btn {
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal-primary));
+      color: var(--white);
+      border: 1px solid var(--teal-dark);
+      border-radius: 18px;
+      padding: 1.4rem 1.5rem;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tv-block-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .tv-icon-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tv-block-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .tv-block-sub {
+      font-size: 0.88rem;
+      color: #d9eef5;
+      margin-top: 0.2rem;
+    }
+
+    .info-block {
       background: var(--white);
       border: 1px solid var(--border-light);
       border-radius: 18px;
-      padding: 2rem;
+      padding: 1.4rem 1.5rem;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 2rem;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      flex-wrap: wrap;
+      flex-direction: column;
+      justify-content: center;
     }
 
-    .hero h1 {
-      font-size: 1.7rem;
+    .info-block h1 {
+      font-size: 1.35rem;
       font-weight: 800;
       color: var(--teal-dark);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.25rem;
     }
 
-    .hero p {
+    .info-block p {
+      font-size: 0.9rem;
       color: var(--text-muted);
-      max-width: 620px;
-      font-size: 0.95rem;
     }
 
     .section-head {
@@ -160,7 +191,6 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 1rem;
-      margin-bottom: 2.5rem;
     }
 
     .news-card {
@@ -207,8 +237,8 @@
 
     .video-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 1.15rem;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.1rem;
     }
 
     .video-card {
@@ -249,7 +279,7 @@
       width: 54px;
       height: 54px;
       border-radius: 999px;
-      background: rgba(17, 68, 92, 0.9);
+      background: rgba(17, 68, 92, 0.92);
       color: var(--white);
       display: flex;
       align-items: center;
@@ -276,7 +306,7 @@
 
     .gallery-empty {
       grid-column: 1 / -1;
-      background: var(--white);
+      background: var(--cyan-tint);
       border: 1px dashed var(--border-light);
       border-radius: 14px;
       padding: 1.75rem;
@@ -302,11 +332,15 @@
       background: var(--white);
       width: 100%;
       max-width: 680px;
+      max-height: 90vh;
       border-radius: 16px;
       overflow: hidden;
       box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
     }
 
+    .modal-dialog.gallery { max-width: 980px; }
     .modal-dialog.player { max-width: 860px; }
 
     .modal-header {
@@ -336,7 +370,10 @@
       flex-shrink: 0;
     }
 
-    .modal-body { padding: 1.4rem; }
+    .modal-body {
+      padding: 1.4rem;
+      overflow-y: auto;
+    }
 
     .player-stage {
       position: relative;
@@ -383,6 +420,10 @@
       padding: 1.25rem;
       font-size: 0.8rem;
     }
+
+    @media (max-width: 720px) {
+      .hub-blocks { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -392,18 +433,29 @@
         <img src="https://i.ibb.co/sd4NXv8q/20261214brexpil-VA1-0.png" alt="Brexpil Logo" class="inline-brand-logo" />
         <img src="https://i.postimg.cc/KYJhQvPd/Alteus-Cilapam.png" alt="Alteus Cilapam" class="division-logo-img" />
       </a>
-      <div class="nav-actions">
-        <button type="button" id="refreshAllBtn" class="btn-nav">Refresh Feed</button>
-        <a href="submit.html" class="btn-nav primary">+ Submit RTM / News</a>
-      </div>
+      <button type="button" id="refreshAllBtn" class="btn-nav">Refresh Feed</button>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div>
+    <section class="hub-blocks">
+      <button type="button" id="openRtmGalleryBtn" class="tv-block-btn" aria-haspopup="dialog">
+        <span class="tv-icon-box" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="13" rx="2"></rect>
+            <path d="M8 2l4 4 4-4"></path>
+            <polygon points="10,10 15,12.5 10,15" fill="currentColor" stroke="none"></polygon>
+          </svg>
+        </span>
+        <span>
+          <span class="tv-block-title">RTM TV</span>
+          <span class="tv-block-sub">Click to open video thumbnails &amp; player</span>
+        </span>
+      </button>
+
+      <div class="info-block">
         <h1>Brexpil Clinical Hub</h1>
-        <p>Latest Brexpil News Corner updates and RTM TV video thumbnails. Click any news card or video thumbnail to open it in a pop-up.</p>
+        <p>Open <strong>RTM TV</strong> to browse video thumbnails, or click any <strong>News Corner</strong> card below to read full updates.</p>
       </div>
     </section>
 
@@ -418,28 +470,19 @@
         <div class="gallery-empty">Loading News Corner...</div>
       </div>
     </section>
-
-    <section aria-labelledby="rtmHeading">
-      <div class="section-head">
-        <h2 id="rtmHeading">RTM TV</h2>
-      </div>
-      <div id="rtmVideoGrid" class="video-grid">
-        <div class="gallery-empty">Loading RTM videos...</div>
-      </div>
-    </section>
   </main>
 
-  <!-- News Pop-up Modal -->
-  <div id="newsDetailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="newsDetailTitle">
-    <div class="modal-dialog">
+  <!-- RTM TV Thumbnail Gallery Pop-up Modal -->
+  <div id="rtmGalleryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rtmGalleryTitle">
+    <div class="modal-dialog gallery">
       <div class="modal-header">
-        <h3 id="newsDetailTitle">Brexpil News Corner</h3>
-        <button type="button" id="closeNewsDetailBtn" class="modal-close-btn" aria-label="Close News">&times;</button>
+        <h3 id="rtmGalleryTitle">RTM TV — Video Gallery</h3>
+        <button type="button" id="closeRtmGalleryBtn" class="modal-close-btn" aria-label="Close RTM TV Gallery">&times;</button>
       </div>
       <div class="modal-body">
-        <div id="newsDetailDate" class="news-popup-date"></div>
-        <h4 id="newsDetailHeadline" class="news-popup-headline"></h4>
-        <div id="newsDetailBody" class="news-popup-body"></div>
+        <div id="rtmVideoGrid" class="video-grid">
+          <div class="gallery-empty">Loading RTM videos...</div>
+        </div>
       </div>
     </div>
   </div>
@@ -457,6 +500,21 @@
     </div>
   </div>
 
+  <!-- News Pop-up Modal -->
+  <div id="newsDetailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="newsDetailTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="newsDetailTitle">Brexpil News Corner</h3>
+        <button type="button" id="closeNewsDetailBtn" class="modal-close-btn" aria-label="Close News">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="newsDetailDate" class="news-popup-date"></div>
+        <h4 id="newsDetailHeadline" class="news-popup-headline"></h4>
+        <div id="newsDetailBody" class="news-popup-body"></div>
+      </div>
+    </div>
+  </div>
+
   <footer>
     Alteus – Cilapam Division • Brexpil Microsite
   </footer>
@@ -464,9 +522,12 @@
   <script>
     const API_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbymwvdU8PmcsYZ2iUAF80o6MtaKcSJEh7GZ8576rHi9EutCzXGDrPnkAi9FaJWOR-yn/exec";
 
-    const newsDetailModal = document.getElementById("newsDetailModal");
+    const rtmGalleryModal = document.getElementById("rtmGalleryModal");
     const rtmPlayerModal = document.getElementById("rtmPlayerModal");
     const rtmPlayerStage = document.getElementById("rtmPlayerStage");
+    const newsDetailModal = document.getElementById("newsDetailModal");
+
+    let cachedVideos = [];
 
     function escapeHtml(str) {
       return String(str || "")
@@ -497,15 +558,17 @@
       return { embedUrl: cleanUrl, thumbUrl: "" };
     }
 
-    function openNewsDetail(item) {
-      document.getElementById("newsDetailDate").textContent = item.date || "";
-      document.getElementById("newsDetailHeadline").textContent = item.headline || "News Update";
-      document.getElementById("newsDetailBody").textContent = item.body || "";
-      newsDetailModal.classList.add("open");
+    function openRtmGallery() {
+      rtmGalleryModal.classList.add("open");
+      if (!cachedVideos.length) {
+        loadRtmVideos();
+      } else {
+        renderRtmVideos(cachedVideos);
+      }
     }
 
-    function closeNewsDetail() {
-      newsDetailModal.classList.remove("open");
+    function closeRtmGallery() {
+      rtmGalleryModal.classList.remove("open");
     }
 
     function openRtmPlayer(title, embedUrl) {
@@ -519,15 +582,31 @@
       rtmPlayerStage.innerHTML = "";
     }
 
-    document.getElementById("closeNewsDetailBtn").addEventListener("click", closeNewsDetail);
-    newsDetailModal.addEventListener("click", (e) => { if (e.target === newsDetailModal) closeNewsDetail(); });
+    function openNewsDetail(item) {
+      document.getElementById("newsDetailDate").textContent = item.date || "";
+      document.getElementById("newsDetailHeadline").textContent = item.headline || "News Update";
+      document.getElementById("newsDetailBody").textContent = item.body || "";
+      newsDetailModal.classList.add("open");
+    }
+
+    function closeNewsDetail() {
+      newsDetailModal.classList.remove("open");
+    }
+
+    document.getElementById("openRtmGalleryBtn").addEventListener("click", openRtmGallery);
+    document.getElementById("closeRtmGalleryBtn").addEventListener("click", closeRtmGallery);
+    rtmGalleryModal.addEventListener("click", (e) => { if (e.target === rtmGalleryModal) closeRtmGallery(); });
 
     document.getElementById("closeRtmPlayerBtn").addEventListener("click", closeRtmPlayer);
     rtmPlayerModal.addEventListener("click", (e) => { if (e.target === rtmPlayerModal) closeRtmPlayer(); });
 
+    document.getElementById("closeNewsDetailBtn").addEventListener("click", closeNewsDetail);
+    newsDetailModal.addEventListener("click", (e) => { if (e.target === newsDetailModal) closeNewsDetail(); });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (rtmPlayerModal.classList.contains("open")) closeRtmPlayer();
+        else if (rtmGalleryModal.classList.contains("open")) closeRtmGallery();
         else if (newsDetailModal.classList.contains("open")) closeNewsDetail();
       }
     });
@@ -589,28 +668,34 @@
       });
     }
 
-    async function loadMicrositeData() {
-      const fetchOpts = { cache: "no-store" };
-
+    async function loadNews() {
       try {
-        const res = await fetch(`${API_ENDPOINT_URL}?type=news`, fetchOpts);
+        const res = await fetch(`${API_ENDPOINT_URL}?type=news`, { cache: "no-store" });
         const data = await res.json();
         renderNews(data);
       } catch {
         document.getElementById("newsGrid").innerHTML = `<div class="gallery-empty">Could not load News Corner.</div>`;
       }
+    }
 
+    async function loadRtmVideos() {
       try {
-        const res = await fetch(`${API_ENDPOINT_URL}?type=rtm`, fetchOpts);
+        const res = await fetch(`${API_ENDPOINT_URL}?type=rtm`, { cache: "no-store" });
         const data = await res.json();
-        renderRtmVideos(data);
+        cachedVideos = Array.isArray(data) ? data : [];
+        renderRtmVideos(cachedVideos);
       } catch {
         document.getElementById("rtmVideoGrid").innerHTML = `<div class="gallery-empty">Could not load RTM videos.</div>`;
       }
     }
 
-    document.getElementById("refreshAllBtn").addEventListener("click", loadMicrositeData);
-    loadMicrositeData();
+    document.getElementById("refreshAllBtn").addEventListener("click", () => {
+      cachedVideos = [];
+      loadNews();
+      loadRtmVideos();
+    });
+
+    loadNews();
   </script>
 </body>
 </html>
