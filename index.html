@@ -924,7 +924,7 @@
         <div id="rtmVideoGrid" class="video-gallery-grid">
           <div class="gallery-empty">
             <h4 style="color:#11445c; margin-bottom:0.35rem;">RTM Video Gallery</h4>
-            <p style="font-size:0.88rem;">Videos will appear here once connected to your Google Sheet / Apps Script feed.</p>
+            <p style="font-size:0.88rem;">Loading RTM videos...</p>
           </div>
         </div>
       </div>
@@ -951,12 +951,12 @@
   <script>
     const ASSETS = {
       BRAND_LOGO_URL: "https://i.ibb.co/sd4NXv8q/20261214brexpil-VA1-0.png",
-      DIVISION_LOGO_URL: "https://i.postimg.cc/kXqd1svx/alteus-logo.png",
+      DIVISION_LOGO_URL: "https://i.postimg.cc/KYJhQvPd/Alteus-Cilapam.png",
       HERO_BANNER_URL: "https://i.postimg.cc/QMkQbX8y/Screenshot-2026-12-18-175842.png"
     };
 
-    // Paste your deployed Google Apps Script Web App URL (ending in /exec) here
-    const SHEET_FEED_URL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+    // Live Google Apps Script Web App URL
+    const SHEET_FEED_URL = "https://script.google.com/macros/s/AKfycbwNJA0KrzDjtMgvDOUuasnWJvoPbltG-1NnX65M6cs6mnQEZazIi6hnFOLY7oSqUHSU/exec";
 
     function hydrateBrandAssets() {
       const heroImg = document.getElementById("heroBannerImg");
@@ -980,7 +980,7 @@
 
     /**
      * ============================================================
-     * RTM VIDEO GALLERY MODAL + GOOGLE SHEET FEED
+     * RTM VIDEO GALLERY MODAL + APPS SCRIPT FEED
      * ============================================================
      */
     const rtmModal = document.getElementById("rtmGalleryModal");
@@ -988,17 +988,6 @@
 
     async function loadRtmVideosFromSheet() {
       const grid = document.getElementById("rtmVideoGrid");
-
-      if (!SHEET_FEED_URL || SHEET_FEED_URL.includes("YOUR_DEPLOYMENT_ID")) {
-        grid.innerHTML = `
-          <div class="gallery-empty">
-            <h4 style="color:#11445c; margin-bottom:0.35rem;">Sheet Feed Not Configured</h4>
-            <p style="font-size:0.88rem;">Add your Google Apps Script Web App URL to <code>SHEET_FEED_URL</code> in <code>index.html</code>.</p>
-          </div>
-        `;
-        return;
-      }
-
       if (rtmVideosLoaded) return;
 
       grid.innerHTML = `<div class="gallery-empty">Loading RTM videos...</div>`;
@@ -1012,7 +1001,7 @@
         grid.innerHTML = `
           <div class="gallery-empty">
             <h4 style="color:#11445c; margin-bottom:0.35rem;">Unable to Load RTM Videos</h4>
-            <p style="font-size:0.88rem;">Please check your Apps Script deployment URL and permissions.</p>
+            <p style="font-size:0.88rem;">Please check that the Apps Script Web App is deployed with access set to <strong>Anyone</strong>.</p>
           </div>
         `;
       }
@@ -1058,7 +1047,7 @@
         grid.innerHTML = `
           <div class="gallery-empty">
             <h4 style="color:#11445c; margin-bottom:0.35rem;">No RTM Videos Yet</h4>
-            <p style="font-size:0.88rem;">Videos will appear here once connected to your Google Sheet / Apps Script feed.</p>
+            <p style="font-size:0.88rem;">No video links were found under the <strong>Upload Video</strong> column yet.</p>
           </div>
         `;
         return;
